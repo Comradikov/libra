@@ -5,34 +5,51 @@ import hmac
 import os
 import re
 import secrets
+from urllib.parse import urlsplit
 
 TEACHER_EMAIL = os.environ["TEACHER_EMAIL"].strip().lower()
 TEACHER_PASSWORD = os.environ["TEACHER_PASSWORD"]
-TEACHER_LOGIN_PATH = os.environ["TEACHER_LOGIN_PATH"]
 
 if (
     not re.fullmatch(r"[a-z0-9][a-z0-9._+-]*@gmail\.com", TEACHER_EMAIL)
     or len(TEACHER_EMAIL) > 254
 ):
     raise RuntimeError("Укажите Gmail-логин в TEACHER_EMAIL")
-local_test_password = (
-    os.getenv("ALLOW_SHORT_TEST_PASSWORD", "false").lower() == "true"
-    and os.getenv("BIND_ADDRESS") in {"127.0.0.1", "::1"}
-)
+local_test_password = os.getenv(
+    "ALLOW_SHORT_TEST_PASSWORD", "false"
+).lower() == "true" and os.getenv("BIND_ADDRESS") in {"127.0.0.1", "::1"}
 minimum_length = 1 if local_test_password else 12
 if not minimum_length <= len(TEACHER_PASSWORD) <= 256:
-    raise RuntimeError(f"TEACHER_PASSWORD должен содержать от {minimum_length} до 256 символов")
-if len(TEACHER_LOGIN_PATH) > 512 or not re.fullmatch(
-    r"/auth/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]{32,128}", TEACHER_LOGIN_PATH
-):
     raise RuntimeError(
-        "TEACHER_LOGIN_PATH должен начинаться с /auth/ и завершаться токеном из 32–128 латинских букв, цифр, дефисов или подчёркиваний"
+        f"TEACHER_PASSWORD должен содержать от {minimum_length} до 256 символов"
     )
 if not re.fullmatch(r"[a-fA-F0-9]{64}", os.environ["ACCESS_KEY_SECRET"]):
     raise RuntimeError(
         "ACCESS_KEY_SECRET должен содержать 64 шестнадцатеричных символа"
     )
 ACCESS_KEY_SECRET = bytes.fromhex(os.environ["ACCESS_KEY_SECRET"])
+
+
+def teacher_login_path(configured: str) -> str:
+    try:
+        path = urlsplit(configured.strip()).path.rstrip("/")
+    except ValueError:
+        path = ""
+    if len(path) <= 512 and re.fullmatch(
+        r"/auth/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]{32,128}", path
+    ):
+        return path
+
+    # An incomplete path is a prefix. Only the derived address opens the form.
+    if len(path) > 447 or not re.fullmatch(r"/auth(?:/[A-Za-z0-9_-]+)*", path):
+        path = "/auth/portal/teacher"
+    token = hmac.digest(
+        ACCESS_KEY_SECRET, b"teacher-entry:v1\0" + path.encode(), "sha256"
+    ).hex()
+    return f"{path}/{token}"
+
+
+TEACHER_LOGIN_PATH = teacher_login_path(os.getenv("TEACHER_LOGIN_PATH", ""))
 
 
 def derive(password, salt):
@@ -95,4 +112,11 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://localhost:8095")
-    show_login(parser.parse_args().base_url)
+    parser.add_argument(
+        "--path-only", action="store_true", help="Показать только путь входа"
+    )
+    args = parser.parse_args()
+    if args.path_only:
+        print(TEACHER_LOGIN_PATH)
+    else:
+        show_login(args.base_url)
