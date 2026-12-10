@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Prepare ACCESS_KEY_SECRET in .env, then start the library with Docker Compose."""
+
+import fcntl
+import json
+import os
+import re
+import secrets
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ENV_FILE = ROOT / ".env"
+NAME = "ACCESS_KEY_SECRET"
+
+
+def read(cmd, **kwargs):
+    return subprocess.check_output(cmd, text=True, **kwargs).strip()
+
+
+def compose(env_file=ENV_FILE):
+    return ["docker", "compose", "--env-file", str(env_file)]
+
+
+def configured(env_file):
+    model = json.loads(read(compose(env_file) + ["config", "--format", "json"]))
+    return model["services"]["backend"]["environment"].get(NAME, "")
+
+
+def canonical(value):
+    try:
+        key = bytes.fromhex((value or "").strip())
+    except ValueError:
+        return None
+    return key.hex() if len(key) == 32 else None
+
+
+def previous_secret():
+    cid = read(compose() + ["ps", "--all", "--quiet", "backend"])
+    if cid:
+        entries = json.loads(
+            read(["docker", "inspect", "--format", "{{json .Config.Env}}", cid])
+        )
+        for item in entries:
+            name, _, value = item.partition("=")
+            if name == NAME:
+                return canonical(value)
+    return None
+
+
+def has_pending_keys():
+    subprocess.run(compose() + ["up", "-d", "--wait", "db"], check=True)
+    query = r"""
+SELECT to_regclass('public.library_keys') IS NOT NULL AS has_table \gset
+\if :has_table
+SELECT EXISTS(SELECT 1 FROM library_keys WHERE activated_at IS NULL
+              AND revoked_at IS NULL AND redeem_until > now());
+\else
+SELECT false;
+\endif
+"""
+    result = read(
+        compose()
+        + [
+            "exec",
+            "-T",
+            "db",
+            "psql",
+            "-XAtq",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-U",
+            "egelinavi",
+            "-d",
+            "egelinavi",
+        ],
+        input=query,
+    )
+    if result not in ("t", "f"):
+        raise SystemExit(
+            "Не удалось проверить выданные ключи. Файл .env сохранён без изменений."
+        )
+    return result == "t"
+
+
+def save_key(key):
+    target = ENV_FILE.resolve(strict=True)
+    original = target.read_bytes()
+    assignment = NAME.encode() + b"=" + key.encode()
+    # Edit a plain one-line assignment. For complex dotenv syntax, append a final
+    # override so that multiline quotes, comments and interpolations stay intact.
+    plain = rb"(?m)^[ \t]*(?:export[ \t]+)?ACCESS_KEY_SECRET[ \t]*=[^\r\n]*"
+    simple_file = all(
+        b"'" not in line
+        and b'"' not in line
+        or re.fullmatch(rb"[A-Za-z_][A-Za-z0-9_]*=(?:'[^']*'|\"[^\"]*\")\s*", line)
+        or line.lstrip().startswith(b"#")
+        for line in original.splitlines()
+    )
+    if simple_file and len(re.findall(plain, original)) == 1:
+        updated = re.sub(plain, assignment, original, count=1)
+    else:
+        updated = original + b"\n" + assignment + b"\n"
+    with tempfile.NamedTemporaryFile(
+        dir=target.parent, prefix=".env.", suffix=".tmp", delete=False
+    ) as tmp:
+        temp = Path(tmp.name)
+        try:
+            tmp.write(updated)
+            tmp.flush()
+            if os.geteuid() == 0:
+                stat = target.stat()
+                os.fchown(tmp.fileno(), stat.st_uid, stat.st_gid)
+            os.fsync(tmp.fileno())
+            if configured(temp) != key:
+                raise SystemExit(
+                    "Compose не принял запись ACCESS_KEY_SECRET. Исходный .env сохранён."
+                )
+            os.replace(temp, target)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def main():
+    os.chdir(ROOT)
+    # An exported stale value would otherwise override even a correct .env.
+    exported = os.environ.pop(NAME, None)
+    if not ENV_FILE.exists():
+        raise SystemExit(
+            "Создайте .env по образцу .env.example и заполните логин и пароли."
+        )
+    directory = os.open(ROOT, os.O_RDONLY)
+    try:
+        fcntl.flock(directory, fcntl.LOCK_EX)
+        current = canonical(configured(ENV_FILE))
+        if current and exported is not None and canonical(exported) != current:
+            print(
+                "У оболочки другое значение ACCESS_KEY_SECRET. Используется .env.",
+                flush=True,
+            )
+        if not current:
+            key = previous_secret()
+            if not key and has_pending_keys():
+                raise SystemExit(
+                    "В базе есть ожидающие активации ключи. Восстановите прежний ACCESS_KEY_SECRET из резервной копии .env и повторите ./start."
+                )
+            save_key(key or secrets.token_hex(32))
+            print(
+                "ACCESS_KEY_SECRET восстановлен из контейнера."
+                if key
+                else "Новый ACCESS_KEY_SECRET записан в .env.",
+                flush=True,
+            )
+    finally:
+        os.close(directory)
+    cmd = compose() + ["up", "-d", "--build", "--wait"]
+    os.execvp(cmd[0], cmd)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(error.returncode) from None

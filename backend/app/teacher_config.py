@@ -23,11 +23,14 @@ if not minimum_length <= len(TEACHER_PASSWORD) <= 256:
     raise RuntimeError(
         f"TEACHER_PASSWORD должен содержать от {minimum_length} до 256 символов"
     )
-if not re.fullmatch(r"[a-fA-F0-9]{64}", os.environ["ACCESS_KEY_SECRET"]):
+try:
+    ACCESS_KEY_SECRET = bytes.fromhex(os.getenv("ACCESS_KEY_SECRET", "").strip())
+except ValueError:
+    ACCESS_KEY_SECRET = b""
+if len(ACCESS_KEY_SECRET) != 32:
     raise RuntimeError(
-        "ACCESS_KEY_SECRET должен содержать 64 шестнадцатеричных символа"
+        "ACCESS_KEY_SECRET должен содержать 32 байта в hex. Выполните ./start в каталоге проекта на хосте для проверки и настройки .env."
     )
-ACCESS_KEY_SECRET = bytes.fromhex(os.environ["ACCESS_KEY_SECRET"])
 
 
 def teacher_login_path(configured: str) -> str:
