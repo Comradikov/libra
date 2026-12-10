@@ -1,0 +1,27 @@
+services:
+  backend:
+    environment:
+      COOKIE_SECURE: "true"
+      ALLOW_SHORT_TEST_PASSWORD: "false"
+  frontend:
+    environment:
+      TRUSTED_PROXY_CIDR: 127.0.0.1/32
+    ports: !override
+      - "127.0.0.1:${PORT:-8095}:80"
+      - "80:8080"
+      - "443:443"
+  https:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    network_mode: service:frontend
+    depends_on:
+      frontend: {condition: service_started, restart: true}
+    environment:
+      EGELINAVI_HTTPS_IP: ${EGELINAVI_HTTPS_IP:-}
+    volumes:
+      - ./deploy/https:/etc/caddy:ro
+      - https_data:/data
+      - https_config:/config
+volumes:
+  https_data:
+  https_config:

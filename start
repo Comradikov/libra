@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Prepare ACCESS_KEY_SECRET in .env, then start the library with Docker Compose."""
+"""Prepare the local configuration and start Egelinavi with Docker Compose."""
 
+import argparse
+import errno
 import fcntl
+import ipaddress
 import json
 import os
 import re
 import secrets
+import socket
 import subprocess
 import tempfile
 from pathlib import Path
@@ -13,6 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ENV_FILE = ROOT / ".env"
 NAME = "ACCESS_KEY_SECRET"
+HTTPS_IP = "EGELINAVI_HTTPS_IP"
+HTTPS_FILE = "compose.https.yaml"
 
 
 def read(cmd, **kwargs):
@@ -23,9 +29,15 @@ def compose(env_file=ENV_FILE):
     return ["docker", "compose", "--env-file", str(env_file)]
 
 
+def services(env_file, *files):
+    cmd = compose(env_file)
+    for file in files:
+        cmd.extend(["-f", file])
+    return json.loads(read(cmd + ["config", "--format", "json"]))["services"]
+
+
 def configured(env_file):
-    model = json.loads(read(compose(env_file) + ["config", "--format", "json"]))
-    return model["services"]["backend"]["environment"].get(NAME, "")
+    return services(env_file)["backend"]["environment"].get(NAME, "")
 
 
 def canonical(value):
@@ -84,13 +96,17 @@ SELECT false;
     return result == "t"
 
 
-def save_key(key):
+def save_setting(name, value, read_setting):
     target = ENV_FILE.resolve(strict=True)
     original = target.read_bytes()
-    assignment = NAME.encode() + b"=" + key.encode()
+    assignment = name.encode() + b"=" + value.encode()
     # Edit a plain one-line assignment. For complex dotenv syntax, append a final
     # override so that multiline quotes, comments and interpolations stay intact.
-    plain = rb"(?m)^[ \t]*(?:export[ \t]+)?ACCESS_KEY_SECRET[ \t]*=[^\r\n]*"
+    plain = (
+        rb"(?m)^[ \t]*(?:export[ \t]+)?"
+        + re.escape(name.encode())
+        + rb"[ \t]*=[^\r\n]*"
+    )
     simple_file = all(
         b"'" not in line
         and b'"' not in line
@@ -113,16 +129,80 @@ def save_key(key):
                 stat = target.stat()
                 os.fchown(tmp.fileno(), stat.st_uid, stat.st_gid)
             os.fsync(tmp.fileno())
-            if configured(temp) != key:
+            if read_setting(temp) != value:
                 raise SystemExit(
-                    "Compose не принял запись ACCESS_KEY_SECRET. Исходный .env сохранён."
+                    f"Compose не принял запись {name}. Исходный .env сохранён."
                 )
             os.replace(temp, target)
         finally:
             temp.unlink(missing_ok=True)
 
 
+def public_ipv4(value):
+    try:
+        ip = ipaddress.IPv4Address(value)
+    except ValueError:
+        ip = None
+    if ip is None or not ip.is_global or ip.is_multicast:
+        raise argparse.ArgumentTypeError("укажите публичный IPv4 вашего сервера")
+    return str(ip)
+
+
+def enable_https(ip):
+    # Ordinary Compose commands should keep the same port mappings after setup.
+    override = ROOT / "compose.override.yaml"
+    active = HTTPS_IP in services(ENV_FILE).get("https", {}).get("environment", {})
+    if not active:
+        for filename in (
+            "compose.override.yaml", "compose.override.yml",
+            "docker-compose.override.yaml", "docker-compose.override.yml",
+        ):
+            if os.path.lexists(ROOT / filename):
+                raise SystemExit(
+                    f"Уже используется {filename}. Добавьте {HTTPS_FILE} к списку "
+                    "файлов COMPOSE_FILE и повторите команду."
+                )
+        # Check before replacing the running HTTP frontend with new port bindings.
+        for port in (80, 443):
+            with socket.socket() as probe:
+                try:
+                    probe.bind(("", port))
+                except PermissionError:
+                    pass  # A privileged Docker daemon can still publish this port.
+                except OSError as error:
+                    if error.errno != errno.EADDRINUSE:
+                        raise
+                    raise SystemExit(f"TCP-порт {port} уже занят на сервере.") from None
+
+    files = ("compose.yaml", HTTPS_FILE)
+
+    def read_ip(env_file):
+        return services(env_file, *files)["https"]["environment"].get(HTTPS_IP, "")
+
+    model = services(ENV_FILE, *files)
+    if len(model["backend"]["environment"]["TEACHER_PASSWORD"]) < 12:
+        raise SystemExit(
+            "Для публичного входа задайте в .env TEACHER_PASSWORD "
+            "от 12 символов и повторите команду."
+        )
+    if model["https"]["environment"].get(HTTPS_IP) != ip:
+        save_setting(HTTPS_IP, ip, read_ip)
+    if not active:
+        override.symlink_to(HTTPS_FILE)
+        if "https" not in services(ENV_FILE):
+            override.unlink()
+            raise SystemExit(
+                f"Добавьте {HTTPS_FILE} к списку файлов COMPOSE_FILE и повторите запуск."
+            )
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Запуск Egelinavi через Docker Compose")
+    parser.add_argument(
+        "--https", type=public_ipv4, metavar="IPv4",
+        help="включить HTTPS и автопродление сертификата для публичного IPv4",
+    )
+    args = parser.parse_args()
     os.chdir(ROOT)
     # An exported stale value would otherwise override even a correct .env.
     exported = os.environ.pop(NAME, None)
@@ -133,6 +213,9 @@ def main():
     directory = os.open(ROOT, os.O_RDONLY)
     try:
         fcntl.flock(directory, fcntl.LOCK_EX)
+        if args.https:
+            os.environ.pop(HTTPS_IP, None)
+            enable_https(args.https)
         current = canonical(configured(ENV_FILE))
         if current and exported is not None and canonical(exported) != current:
             print(
@@ -145,7 +228,7 @@ def main():
                 raise SystemExit(
                     "В базе есть ожидающие активации ключи. Восстановите прежний ACCESS_KEY_SECRET из резервной копии .env и повторите ./start."
                 )
-            save_key(key or secrets.token_hex(32))
+            save_setting(NAME, key or secrets.token_hex(32), configured)
             print(
                 "ACCESS_KEY_SECRET восстановлен из контейнера."
                 if key
@@ -155,7 +238,25 @@ def main():
     finally:
         os.close(directory)
     cmd = compose() + ["up", "-d", "--build", "--wait"]
-    os.execvp(cmd[0], cmd)
+    if not args.https:
+        os.execvp(cmd[0], cmd)
+    subprocess.run(cmd, check=True)
+    print("Проверяю публичный сертификат и ответ библиотеки…", flush=True)
+    ready = subprocess.run(
+        [
+            "curl", "--noproxy", "*", "--fail", "--silent", "--show-error",
+            "--connect-to", f"{args.https}:443:127.0.0.1:443",
+            "--max-time", "5", "--retry", "20", "--retry-delay", "3",
+            "--retry-all-errors", "--retry-max-time", "75", "--output", os.devnull,
+            f"https://{args.https}/api/health",
+        ]
+    )
+    if ready.returncode:
+        raise SystemExit(
+            "HTTPS пока недоступен. Проверьте входящие TCP 80/443 и выполните "
+            "docker compose logs --tail=60 https. Caddy продолжит попытки автоматически."
+        )
+    print(f"Библиотека доступна по https://{args.https}/. Автопродление включено.")
 
 
 if __name__ == "__main__":

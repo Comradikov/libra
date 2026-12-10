@@ -6,3 +6,4 @@ dist/
 *.pyc
 teacher-access.txt
 .env.*.tmp
+/compose.override.yaml
