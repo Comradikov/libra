@@ -43,7 +43,7 @@ def teacher_login_path(configured: str) -> str:
     ):
         return path
 
-    # An incomplete path is a prefix. Only the derived address opens the form.
+    # Preserve existing bookmarks when the operator configured a prefix.
     if len(path) > 447 or not re.fullmatch(r"/auth(?:/[A-Za-z0-9_-]+)*", path):
         path = "/auth/portal/teacher"
     token = hmac.digest(
@@ -88,7 +88,6 @@ def provision(db):
                 (TEACHER_EMAIL, encoded, uid),
             )
             db.execute("DELETE FROM sessions WHERE user_id=%s", (uid,))
-            db.execute("DELETE FROM teacher_entries")
         else:
             uid = db.execute(
                 """INSERT INTO users(email,name,role,password) VALUES(%s,'Преподаватель','teacher',%s) RETURNING id""",

@@ -9,9 +9,9 @@ from .teacher_config import TEACHER_LOGIN_PATH, derive, stamp
 
 router = APIRouter()
 COOKIE = "egelinavi_session"
-ENTRY_COOKIE = "egelinavi_entry"
 DAYS = 14
 PROFILE = "u.id,u.email,u.name,u.role"
+GLOBAL_FAILURE_LIMITS = {"key": 300, "teacher": 100}
 
 
 def digest(raw):
@@ -72,9 +72,10 @@ def attempt(db, request, kind, limit):
     ip = request.headers.get("x-real-ip") or (
         request.client.host if request.client else "local"
     )
-    buckets = [(stamp(kind + ":" + ip), limit)]
-    if kind == "key":
-        buckets.insert(0, (stamp("keys:all"), 300))
+    buckets = [
+        (stamp(kind + "s:all"), GLOBAL_FAILURE_LIMITS[kind]),
+        (stamp(kind + ":" + ip), limit),
+    ]
     for bucket, cap in buckets:
         row = db.execute(
             """INSERT INTO auth_attempts(bucket,expires) VALUES(%s,now()+interval '10 minutes')
@@ -102,35 +103,16 @@ def reject(db, buckets, reason):
     raise HTTPException(401, reason)
 
 
-def entry_token(request):
-    return digest(TEACHER_LOGIN_PATH + "\0" + request.cookies.get(ENTRY_COOKIE, ""))
-
-
 @router.get("/auth/{entry:path}", include_in_schema=False)
-def open_teacher(entry: str, db=Depends(database, scope="function")):
+def open_teacher(entry: str):
     if not secrets.compare_digest(digest("/auth/" + entry), digest(TEACHER_LOGIN_PATH)):
         raise HTTPException(404, "Страница не найдена")
-    db.execute("DELETE FROM teacher_entries WHERE expires<=now()")
-    raw = secrets.token_urlsafe(32)
-    db.execute(
-        "INSERT INTO teacher_entries(token) VALUES(%s)",
-        (digest(TEACHER_LOGIN_PATH + "\0" + raw),),
-    )
-    reply = RedirectResponse("/", status_code=303)
-    set_cookie(reply, ENTRY_COOKIE, raw, 600, "/api/auth")
-    return reply
+    return RedirectResponse("/?role=teacher", status_code=303)
 
 
 @router.get("/api/auth/me")
-def me(request: Request, user=Depends(current), db=Depends(database, scope="function")):
-    entry = (
-        request.cookies.get(ENTRY_COOKIE)
-        and db.execute(
-            "SELECT 1 FROM teacher_entries WHERE token=%s AND expires>now()",
-            (entry_token(request),),
-        ).fetchone()
-    )
-    return {"user": user, "teacher_entry": bool(entry)}
+def me(user=Depends(current)):
+    return {"user": user}
 
 
 class Login(BaseModel):
@@ -145,12 +127,6 @@ def login(
     request: Request,
     db=Depends(database, scope="function"),
 ):
-    token = entry_token(request)
-    if not db.execute(
-        "SELECT 1 FROM teacher_entries WHERE token=%s AND expires>now() FOR UPDATE",
-        (token,),
-    ).fetchone():
-        raise HTTPException(404, "Откройте персональную ссылку преподавателя")
     buckets = attempt(db, request, "teacher", 5)
     user = db.execute(
         f"SELECT {PROFILE},u.password FROM users u JOIN teacher_identity i ON i.user_id=u.id"
@@ -161,8 +137,6 @@ def login(
         or data.email.strip().lower() != user["email"]
     ):
         reject(db, buckets, "Неверный логин или пароль")
-    db.execute("DELETE FROM teacher_entries WHERE token=%s", (token,))
-    response.delete_cookie(ENTRY_COOKIE, path="/api/auth")
     return session(response, db, user, request)
 
 
@@ -174,7 +148,5 @@ def logout(
         "DELETE FROM sessions WHERE token=%s",
         (digest(request.cookies.get(COOKIE, "")),),
     )
-    db.execute("DELETE FROM teacher_entries WHERE token=%s", (entry_token(request),))
     response.delete_cookie(COOKIE)
-    response.delete_cookie(ENTRY_COOKIE, path="/api/auth")
     return {"ok": True}

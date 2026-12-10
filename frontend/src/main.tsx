@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Check,
   ChevronDown,
+  Download,
   FolderClosed,
   KeyRound,
   LibraryBig,
@@ -22,18 +24,44 @@ import type { User } from "./model";
 import { LibraryPage } from "./Library";
 import { CoursePage, MaterialPage, SharedPage } from "./Course";
 import { Keys } from "./Keys";
+import { useInstallPrompt } from "./pwa";
 import "./style.css";
 
-function Entrance({ teacher, done }: { teacher: boolean; done: () => void }) {
+function Entrance({
+  teacherFirst,
+  done,
+  children,
+}: {
+  teacherFirst: boolean;
+  done: () => void;
+  children: ReactNode;
+}) {
+  const [teacher, setTeacher] = useState(teacherFirst);
   return (
     <section className="entrance">
       <div className="entrance-symbol">
-        {teacher ? <KeyRound /> : <LibraryBig />}
+        <LibraryBig />
       </div>
-      <h1>{teacher ? "Вход преподавателя" : "Учебная библиотека"}</h1>
+      <h1>Учебная библиотека</h1>
+      <div className="auth-switch" role="group" aria-label="Способ входа">
+        <button
+          type="button"
+          aria-pressed={!teacher}
+          onClick={() => setTeacher(false)}
+        >
+          Ученик
+        </button>
+        <button
+          type="button"
+          aria-pressed={teacher}
+          onClick={() => setTeacher(true)}
+        >
+          Преподаватель
+        </button>
+      </div>
       <p>
         {teacher
-          ? "Введите постоянный логин и пароль Egelinavi."
+          ? "Введите свою почту и пароль Egelinavi."
           : "Введите ключ от преподавателя, чтобы открыть материалы."}
       </p>
       <Form
@@ -90,6 +118,7 @@ function Entrance({ teacher, done }: { teacher: boolean; done: () => void }) {
           </label>
         )}
       </Form>
+      {children}
     </section>
   );
 }
@@ -98,9 +127,8 @@ function App() {
   const [path, setPath] = useState(location.pathname + location.search);
   const [profile, setProfile] = useState(false),
     [toast, setToast] = useState("");
-  const me = useResource<{ user: User | null; teacher_entry: boolean }>(
-    "/auth/me",
-  );
+  const me = useResource<{ user: User | null }>("/auth/me");
+  const install = useInstallPrompt();
   const user = me.data?.user ?? null;
   useEffect(() => {
     const move = () => {
@@ -124,8 +152,9 @@ function App() {
       return () => clearTimeout(id);
     }
   }, [toast]);
-  const pathname = path.split("?")[0],
-    token = new URLSearchParams(path.split("?")[1]).get("share") ?? "";
+  const [pathname, search] = path.split("?");
+  const query = new URLSearchParams(search);
+  const token = query.get("share") ?? "";
   const c = pathname.match(/^\/courses\/(\d+)\/?$/),
     m = pathname.match(/^\/materials\/(\d+)\/?$/),
     s = pathname.match(/^\/s\/([\w-]+)\/?$/);
@@ -142,7 +171,21 @@ function App() {
       ? [{ url: "/keys", title: "Ключи", Icon: KeyRound }]
       : []),
   ];
-  const login = !!me.data?.teacher_entry && user?.role !== "teacher";
+  const teacherFirst = pathname === "/" && query.get("role") === "teacher";
+  const login = !user || (teacherFirst && user.role !== "teacher");
+  const installButton = install && (
+    <button
+      type="button"
+      className="btn install-btn"
+      onClick={() => {
+        install().catch(() =>
+          setToast("Откройте меню браузера для установки приложения."),
+        );
+      }}
+    >
+      <Download /> Установить приложение
+    </button>
+  );
   return (
     <AppState.Provider value={{ user, notify: setToast }}>
       <header className="topbar">
@@ -180,8 +223,16 @@ function App() {
       <main className="shell" key={path}>
         {!me.data ? (
           <State error={me.error} retry={me.reload} />
-        ) : !user || login ? (
-          <Entrance teacher={login} done={me.reload} />
+        ) : login ? (
+          <Entrance
+            teacherFirst={teacherFirst}
+            done={() => {
+              if (teacherFirst) go("/");
+              me.reload();
+            }}
+          >
+            {installButton}
+          </Entrance>
         ) : ["/", "/materials", "/my", "/courses"].includes(pathname) ? (
           <LibraryPage
             page={
@@ -222,6 +273,7 @@ function App() {
             <FolderClosed />
             Мои курсы
           </Link>
+          {installButton}
           <Form
             button="Выйти"
             submit={async () => {
