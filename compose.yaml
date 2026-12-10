@@ -1,0 +1,56 @@
+name: egelinavi
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: egelinavi
+      POSTGRES_DB: egelinavi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U egelinavi -d egelinavi"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGDATABASE: egelinavi
+      PGUSER: egelinavi
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      ALLOW_SHORT_TEST_PASSWORD: ${ALLOW_SHORT_TEST_PASSWORD:-false}
+      BIND_ADDRESS: ${BIND_ADDRESS:-127.0.0.1}
+      TEACHER_EMAIL: ${TEACHER_EMAIL:?Set TEACHER_EMAIL in .env}
+      TEACHER_PASSWORD: ${TEACHER_PASSWORD:?Set TEACHER_PASSWORD in .env}
+      TEACHER_LOGIN_PATH: ${TEACHER_LOGIN_PATH:?Set TEACHER_LOGIN_PATH in .env}
+      ACCESS_KEY_SECRET: ${ACCESS_KEY_SECRET:?Set ACCESS_KEY_SECRET in .env}
+      STORAGE_DIR: /data
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-40}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      STARTER_LIBRARY: ${STARTER_LIBRARY:-false}
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - materials:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      TRUSTED_PROXY_CIDR: ${TRUSTED_PROXY_CIDR:-127.0.0.1/32}
+      NGINX_ENVSUBST_FILTER: "^TRUSTED_PROXY_CIDR$"
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8095}:80"
+    depends_on:
+      backend: {condition: service_healthy, restart: true}
+volumes:
+  database:
+  materials:
