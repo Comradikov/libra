@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Огранённые изумруды</title>
+  <g id="setting">
+    <path d="M28 125l30-20 28 6 26-13 42 2 29-13 29 20 13 20-46 11-93-1Z" fill="#4e7968" />
+    <path d="M55 112l22 5 18-9-6 13-26 7Zm90-8 31-9 12 8-28 10Z" fill="#8bac91" />
+  </g>
+  <g id="subject">
+    <g transform="translate(91 95) rotate(-30) scale(0.62)">
+      <path d="M-28-43h52l12 13v57L22 40h-50l-13-14v-54Z" fill="#2bb987" />
+      <path d="M-28-43h52l12 13-14 6H-25l-16-4Z" fill="#b0f5c1" />
+      <path d="M36-30v57L22 40l-4-12 6-8v-44Z" fill="#16805c" />
+      <path d="M-41-28l16 4v45l-5 11-11-6Z" fill="#5ad7a4" />
+      <path d="M-25-24h47l2 44-7 9h-40l-4-9Z" fill="#38ac7b" />
+      <path d="M-23-20h42v37l-6 7h-33m-13-50 9 8m48-8-6 7" fill="none" stroke="#afe6b4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(145 70) rotate(14) scale(1.18)">
+      <path d="M-28-43h52l12 13v57L22 40h-50l-13-14v-54Z" fill="#2bb987" />
+      <path d="M-28-43h52l12 13-14 6H-25l-16-4Z" fill="#b0f5c1" />
+      <path d="M36-30v57L22 40l-4-12 6-8v-44Z" fill="#16805c" />
+      <path d="M-41-28l16 4v45l-5 11-11-6Z" fill="#5ad7a4" />
+      <path d="M-25-24h47l2 44-7 9h-40l-4-9Z" fill="#38ac7b" />
+      <path d="M-23-20h42v37l-6 7h-33m-13-50 9 8m48-8-6 7" fill="none" stroke="#afe6b4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="detail">
+    <g transform="translate(165 28) rotate(0) scale(0.7)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#fff4db" />
+    </g>
+    <g transform="translate(65 72) rotate(0) scale(0.4)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#e9c6f8" />
+    </g>
+    <g transform="translate(187 80) rotate(0) scale(0.3)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#afe6b4" />
+    </g>
+  </g>
+</svg>

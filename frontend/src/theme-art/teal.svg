@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Морская черепаха</title>
+  <g id="setting">
+    <path d="M12 119q51-31 94-23m5-54q56-33 112-23" fill="none" stroke="#498f88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M14 128q46-25 70-23m91-62q26-9 47-6" fill="none" stroke="#488c82" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="88" cy="119" rx="24" ry="3" fill="#4f8d7b" />
+  </g>
+  <g id="subject">
+    <g transform="translate(132 74) rotate(-19) scale(1.37)">
+      <path d="M-23-11q-28-33-37-24-2 13 26 33m30 8q-9 16-28 22-3-11 14-25m44-17q7-18 20-21-4 16-13 23m-5 17q12 13 13 21-13-3-23-18" fill="#72c8a1" />
+      <ellipse cx="36" cy="-6" rx="13" ry="7" fill="#8be2cc" />
+      <ellipse cx="43" cy="-8" rx="1.5" ry="1.5" fill="#263348" />
+      <ellipse cx="-3" cy="0" rx="35" ry="22" fill="#449979" />
+      <path d="M-35-3l12-10 15 4 12-8 16 6 7 11-11 12-17-3-12 6-16-8ZM-8-9l-4 13 12 6m3-26 6 15 12 13M-12 4l21-5" fill="none" stroke="#8be2cc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="detail">
+    <path d="M192 47a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" fill="none" stroke="#8be2cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M197 34a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" fill="none" stroke="#8be2cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M207 21a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" fill="none" stroke="#8be2cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Звёздный атлас</title>
+  <g id="setting">
+    <ellipse cx="75" cy="47" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="199" cy="59" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="54" cy="20" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="20" cy="60" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="89" cy="111" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="71" cy="75" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="107" cy="44" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="226" cy="22" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="69" cy="129" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="227" cy="91" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="219" cy="43" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="57" cy="48" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="175" cy="120" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="110" cy="20" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="101" cy="94" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="144" cy="40" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="78" cy="69" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="37" cy="129" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="230" cy="47" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="89" cy="82" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="94" cy="117" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="64" cy="61" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="168" cy="45" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="130" cy="29" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="93" cy="42" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="35" cy="14" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="175" cy="44" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="151" cy="91" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="194" cy="52" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="187" cy="34" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="120" cy="125" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="177" cy="89" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="85" cy="32" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="126" cy="104" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="97" cy="90" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="65" cy="124" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="40" cy="116" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="196" cy="38" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="210" cy="83" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="75" cy="24" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="60" cy="46" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="21" cy="14" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="193" cy="19" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="203" cy="95" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="19" cy="50" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="97" cy="132" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="213" cy="92" rx="0.9" ry="0.9" fill="#bbceff" />
+    <ellipse cx="173" cy="96" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="90" cy="88" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="128" cy="46" rx="0.65" ry="0.65" fill="#bbceff" />
+    <ellipse cx="79" cy="57" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="55" cy="51" rx="1.2" ry="1.2" fill="#bbceff" />
+    <ellipse cx="17" cy="55" rx="0.65" ry="0.65" fill="#bbceff" />
+    <path d="M18 127c21-53 86-91 184-105M46 142q58-57 173-63" fill="none" stroke="#6576ac" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="subject">
+    <path d="M37 61l34-18 33 12 27-5 11 35 42 7 16-41-69-1" fill="none" stroke="#a2b8ef" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(37 61) rotate(0) scale(0.7)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#ffe38c" />
+    </g>
+    <g transform="translate(71 43) rotate(0) scale(0.5)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#fff4db" />
+    </g>
+    <g transform="translate(104 55) rotate(0) scale(0.7)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#ffe38c" />
+    </g>
+    <g transform="translate(131 50) rotate(0) scale(0.9)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#fff4db" />
+    </g>
+    <g transform="translate(142 85) rotate(0) scale(0.6)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#ffe38c" />
+    </g>
+    <g transform="translate(184 92) rotate(0) scale(0.9)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#fff4db" />
+    </g>
+    <g transform="translate(200 51) rotate(0) scale(0.7)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#ffe38c" />
+    </g>
+  </g>
+  <g id="detail">
+    <g transform="translate(82 100) rotate(0) scale(0.4)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#bbceff" />
+    </g>
+    <g transform="translate(171 23) rotate(0) scale(0.4)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#bbceff" />
+    </g>
+  </g>
+</svg>

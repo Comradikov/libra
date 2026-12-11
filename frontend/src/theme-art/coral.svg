@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Коралловый риф</title>
+  <g id="setting">
+    <path d="M12 137q38-12 71-6 39-13 75-9 50-7 82 9v13H0Z" fill="#97666b" />
+    <g transform="translate(77 134) rotate(-22) scale(0.71)">
+      <path d="M0 0Q-6-20-7-34t3-36M-5-16q-18-4-22-20l-3-16m9 21 4-12M-7-30q17-9 20-26l4-8m-7 18 11-6M-6-48l-10-8-5-14" fill="none" stroke="#ce8a87" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(190 129) rotate(20) scale(0.64)">
+      <path d="M0 0Q-6-20-7-34t3-36M-5-16q-18-4-22-20l-3-16m9 21 4-12M-7-30q17-9 20-26l4-8m-7 18 11-6M-6-48l-10-8-5-14" fill="none" stroke="#c19486" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="subject">
+    <g transform="translate(124 133) rotate(-8) scale(1.55)">
+      <path d="M0 0Q-6-20-7-34t3-36M-5-16q-18-4-22-20l-3-16m9 21 4-12M-7-30q17-9 20-26l4-8m-7 18 11-6M-6-48l-10-8-5-14" fill="none" stroke="#ffad9f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(153 134) rotate(17) scale(1.14)">
+      <path d="M0 0Q-6-20-7-34t3-36M-5-16q-18-4-22-20l-3-16m9 21 4-12M-7-30q17-9 20-26l4-8m-7 18 11-6M-6-48l-10-8-5-14" fill="none" stroke="#ee806e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="detail">
+    <g transform="translate(178 50) rotate(-12) scale(1.1)">
+      <path d="M-10 0q9-11 20-1-7 10-19 3l-6 5V-5Z" fill="#ffda70" />
+      <ellipse cx="5" cy="-1" rx="1" ry="1" fill="#263348" />
+    </g>
+    <g transform="translate(198 68) rotate(-12) scale(0.72)">
+      <path d="M-10 0q9-11 20-1-7 10-19 3l-6 5V-5Z" fill="#ffda70" />
+      <ellipse cx="5" cy="-1" rx="1" ry="1" fill="#263348" />
+    </g>
+    <ellipse cx="137" cy="19" rx="2.3" ry="2.3" fill="#ffc1ad" />
+    <ellipse cx="146" cy="10" rx="1.2" ry="1.2" fill="#ffc1ad" />
+  </g>
+</svg>

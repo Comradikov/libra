@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Маяк на мысе</title>
+  <g id="setting">
+    <path d="M2 127Q39 128 61 115T119 115L149 101 177 105 205 93 240 94V144H0Z" fill="#405da0" />
+    <path d="M28 144L82 119 105 122 136 103 161 107 178 96 211 108 240 99V144Z" fill="#293f68" />
+    <path d="M15 134H48M60 130h14M194 126h25" fill="none" stroke="#b7dcfc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="subject">
+    <path d="M133 112L143 49H157L168 112Z" fill="#fff4db" />
+    <path d="M139 74L159 69 162 84 137 89Z" fill="#f48665" />
+    <path d="M147 109v-12q4-7 8 0v12Z" fill="#263348" />
+    <path d="M138 48v-3h24v4ZM141 43V31h18v12Z" fill="#ffb766" />
+    <path d="M142 32v12m8-12v12m8-12v12" fill="none" stroke="#263348" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M136 31l14-12 14 12Z" fill="#e27961" />
+    <path d="M150 20v-5" fill="none" stroke="#fff4db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="detail">
+    <path d="M141 35L18 15l2 43 121-18Z" fill="#ffe5a5" opacity=".38" />
+    <path d="M190 38q5-3 8 2 3-5 8-5M67 66q5-4 9 0 3-5 7-6" fill="none" stroke="#b7dcfc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

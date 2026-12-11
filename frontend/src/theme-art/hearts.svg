@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Письмо с сердечками</title>
+  <g id="setting">
+    <g transform="translate(118 89) rotate(-8) scale(1.17)">
+      <path d="M-47-22h94v54h-94Z" fill="#f4c1bd" />
+      <path d="M-47-22L0 9l47-31Z" fill="#ffd3e0" />
+      <path d="M-47 31l32-28M47 31L15 4" fill="none" stroke="#d18a98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="subject">
+    <g transform="translate(132 61) rotate(13) scale(1.28)">
+      <path d="M0 15C-7 9-25-1-23-14c2-13 17-15 23-4 6-12 23-12 25 2 2 12-16 24-25 31Z" fill="#f582a3" />
+      <path d="M0 15c12-12 22-22 21-35 10 11-2 24-21 35Z" fill="#d45682" />
+      <path d="M-18-13q1-7 7-8" fill="none" stroke="#fff4db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(86 49) rotate(-21) scale(0.63)">
+      <path d="M0 15C-7 9-25-1-23-14c2-13 17-15 23-4 6-12 23-12 25 2 2 12-16 24-25 31Z" fill="#ffb2c3" />
+      <path d="M0 15c12-12 22-22 21-35 10 11-2 24-21 35Z" fill="#ec8ba5" />
+      <path d="M-18-13q1-7 7-8" fill="none" stroke="#fff4db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="detail">
+    <g transform="translate(177 33) rotate(22) scale(0.43)">
+      <path d="M0 15C-7 9-25-1-23-14c2-13 17-15 23-4 6-12 23-12 25 2 2 12-16 24-25 31Z" fill="#ffbbab" />
+      <path d="M0 15c12-12 22-22 21-35 10 11-2 24-21 35Z" fill="#e1898f" />
+      <path d="M-18-13q1-7 7-8" fill="none" stroke="#fff4db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(65 80) rotate(-20) scale(0.34)">
+      <path d="M0 15C-7 9-25-1-23-14c2-13 17-15 23-4 6-12 23-12 25 2 2 12-16 24-25 31Z" fill="#ffd3e0" />
+      <path d="M0 15c12-12 22-22 21-35 10 11-2 24-21 35Z" fill="#df91ac" />
+      <path d="M-18-13q1-7 7-8" fill="none" stroke="#fff4db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(187 72) rotate(0) scale(0.4)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#fff4db" />
+    </g>
+  </g>
+</svg>

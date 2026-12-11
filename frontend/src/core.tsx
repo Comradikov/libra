@@ -128,6 +128,7 @@ export function Link({
 }
 type AppContext = {
   user: User | null;
+  teacherTheme?: string;
   notify: (text: string) => void;
 };
 export const AppState = createContext<AppContext>(null!);

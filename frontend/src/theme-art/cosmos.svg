@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Сатурн и спутник</title>
+  <g id="setting">
+    <ellipse cx="174" cy="41" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="106" cy="110" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="230" cy="103" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="150" cy="12" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="213" cy="129" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="181" cy="15" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="43" cy="56" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="78" cy="57" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="41" cy="82" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="18" cy="102" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="119" cy="44" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="211" cy="58" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="210" cy="111" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="50" cy="88" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="128" cy="25" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="15" cy="120" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="68" cy="108" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="57" cy="120" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="89" cy="49" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="153" cy="121" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="175" cy="35" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="191" cy="34" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="91" cy="11" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="121" cy="30" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="82" cy="17" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="92" cy="113" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="165" cy="9" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="188" cy="99" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="31" cy="48" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="224" cy="48" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="193" cy="49" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="138" cy="69" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="60" cy="16" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="20" cy="130" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="106" cy="117" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="19" cy="79" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="108" cy="57" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="230" cy="10" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="26" cy="99" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="174" cy="131" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="45" cy="105" rx="0.65" ry="0.65" fill="#bdb6ff" />
+    <ellipse cx="224" cy="129" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="103" cy="74" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="149" cy="41" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="42" cy="84" rx="1.2" ry="1.2" fill="#bdb6ff" />
+    <ellipse cx="214" cy="111" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <ellipse cx="90" cy="13" rx="0.9" ry="0.9" fill="#bdb6ff" />
+    <path d="M24 117Q93 52 220 29" fill="none" stroke="#80789f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(63 39) rotate(0) scale(1)">
+      <ellipse cx="0" cy="0" rx="14" ry="14" fill="#adabda" />
+      <path d="M-11-8q9 8 21 4M-9 5q9 5 17 2" fill="none" stroke="#8f87b5" stroke-width="2" />
+    </g>
+  </g>
+  <g id="subject">
+    <g transform="translate(139 80) rotate(-21) scale(1)">
+      <ellipse cx="0" cy="0" rx="79" ry="15" fill="#bba6dc" />
+      <ellipse cx="0" cy="0" rx="67" ry="10" fill="#5d4c83" />
+      <ellipse cx="0" cy="0" rx="38" ry="38" fill="#edb99a" />
+      <path d="M-34-17q33 10 67 0l3 8q-35 13-73 1Zm-3 26q28 9 74-2l-3 10q-42 7-70 0Z" fill="#d59491" />
+      <path d="M-79 0q10 19 79 13T79 0q-2 16-76 19T-79 0Z" fill="#fbdbab" />
+      <path d="M-65 5q57 18 129 0" fill="none" stroke="#bdb6ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="detail">
+    <g transform="translate(196 31) rotate(0) scale(0.5)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#fff4db" />
+    </g>
+    <g transform="translate(46 92) rotate(0) scale(0.4)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#ffcba1" />
+    </g>
+    <ellipse cx="207" cy="108" rx="4" ry="4" fill="#bdb6ff" />
+  </g>
+</svg>

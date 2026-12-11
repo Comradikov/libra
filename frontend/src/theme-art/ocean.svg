@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Морской прибой</title>
+  <g id="setting">
+    <ellipse cx="165" cy="46" rx="24" ry="24" fill="#ffc371" />
+    <path d="M0 103Q47 108 76 86T145 83Q189 97 240 72v72H0Z" fill="#378c9f" />
+  </g>
+  <g id="subject">
+    <path d="M0 128C41 127 68 106 87 72c18-31 39-52 66-48 21 3 31 20 25 35-5-17-20-18-30-7-18 23 9 45 33 48 27 4 44-3 59-18v62H0Z" fill="#66c4c9" />
+    <path d="M0 140c62-4 91-46 116-75-18 34-11 62 21 69 34 7 78-7 103-29v39H0Z" fill="#298899" />
+    <path d="M121 37q23-24 45-7c10 7 15 20 12 29-1-12-13-12-17-19-3 8-11 2-14 0-5 7-12 5-13 1-6 3-11 3-13-4Z" fill="#fff4db" />
+  </g>
+  <g id="detail">
+    <path d="M27 123q35-10 57-40m75 13q26 23 64 2" fill="none" stroke="#a3dff1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="175" cy="18" rx="3" ry="3" fill="#fff4db" />
+    <ellipse cx="186" cy="27" rx="1.9" ry="1.9" fill="#a3dff1" />
+    <ellipse cx="163" cy="13" rx="1.6" ry="1.6" fill="#fff4db" />
+  </g>
+</svg>

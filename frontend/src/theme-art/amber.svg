@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Стрекоза в янтаре</title>
+  <g id="setting">
+    <ellipse cx="132" cy="125" rx="72" ry="7" fill="#725d42" />
+    <g transform="translate(68 105) rotate(-21) scale(0.42)">
+      <path d="M-51 31l-5-39 30-35 42-8 40 26 9 35-24 30-51 9Z" fill="#c78329" />
+      <path d="M-42 24l-3-32 24-28 36-6 32 22 7 26-24 26-42 7Z" fill="#f4bd59" />
+      <path d="M-45-8l24-28 36-6-17 12-29 5Z" fill="#ffe094" />
+      <path d="M-47 25l19 12m65-62 13 23-3 12" fill="none" stroke="#fff0a4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="subject">
+    <g transform="translate(146 72) rotate(8) scale(1.12)">
+      <path d="M-51 31l-5-39 30-35 42-8 40 26 9 35-24 30-51 9Z" fill="#c78329" />
+      <path d="M-42 24l-3-32 24-28 36-6 32 22 7 26-24 26-42 7Z" fill="#f4bd59" />
+      <path d="M-45-8l24-28 36-6-17 12-29 5Z" fill="#ffe094" />
+      <path d="M-47 25l19 12m65-62 13 23-3 12" fill="none" stroke="#fff0a4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(146 70) rotate(-24) scale(1.1)">
+      <ellipse cx="0" cy="0" rx="3.5" ry="15" fill="#845825" />
+      <ellipse cx="0" cy="-14" rx="4" ry="4" fill="#845825" />
+      <path d="M-2-3q-21-25-23-11-1 8 21 15m6-4q24-26 24-12-1 7-22 17m-6 1q-17 3-13 11 4 4 13-9m4-1q16 2 13 10-5 3-13-8" fill="#d88e31" />
+      <path d="M-2-4l-18-9m22 8 17-10" fill="none" stroke="#9c681f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="detail">
+    <ellipse cx="112" cy="81" rx="3" ry="3" fill="#fff3ac" />
+    <ellipse cx="169" cy="47" rx="4" ry="4" fill="#ffe694" />
+    <ellipse cx="176" cy="52" rx="2" ry="2" fill="#fff2b7" />
+    <g transform="translate(187 48) rotate(0) scale(0.5)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#fff4db" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Грозовое облако</title>
+  <g id="setting">
+    <path d="M44 79l-8 17m20-11-7 15m141-15-11 21m26-17-7 15m-39 4-7 15" fill="none" stroke="#91aad4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M0 137q59-21 106-13 58-10 134 1v19H0Z" fill="#516986" />
+  </g>
+  <g id="subject">
+    <g transform="translate(116 58) rotate(0) scale(1.08)">
+      <path d="M-53 10q-5-18 12-24 3-26 29-24 16-21 38-8 12 7 13 18 25-3 31 18 17 1 18 14 0 10-14 11H-41q-13 0-12-5Z" fill="#b0bbda" />
+      <path d="M-51 9q17-12 28-4 12-13 28-6 8-13 24-6 9-8 21-6 2-6 7-8 11 1 14 11 13 0 16 11-1 13-16 13h-105q-15 0-17-5Z" fill="#899abf" />
+    </g>
+  </g>
+  <g id="detail">
+    <path d="M129 69l-24 34h15l-9 27 39-43h-18l12-18Z" fill="#ffe57e" />
+    <path d="M83 88l-7 15m13 2-5 12" fill="none" stroke="#bdc9ee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

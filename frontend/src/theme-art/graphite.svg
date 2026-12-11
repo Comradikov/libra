@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Графитовые карандаши</title>
+  <g id="setting">
+    <path d="M31 109q10-24 36-26 18-1 2 7-26 13-18 15 12 2 33-12 19-9 21-5M164 124l25-5m-38 13 30-6" fill="none" stroke="#a1a8b3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="subject">
+    <g transform="translate(108 100) rotate(38) scale(1.4)">
+      <path d="M-6 0V-63H6V0L0 15Z" fill="#8497a7" />
+      <path d="M-6 0h12L0 15Z" fill="#e3bf92" />
+      <path d="M-2 10h4l-2 5Z" fill="#263348" />
+      <path d="M-2-60v58" fill="none" stroke="#fff4db" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-6-63v-4H6v4Z" fill="#c3cdd1" />
+    </g>
+    <g transform="translate(137 111) rotate(32) scale(1.34)">
+      <path d="M-6 0V-63H6V0L0 15Z" fill="#c3cfd8" />
+      <path d="M-6 0h12L0 15Z" fill="#e3bf92" />
+      <path d="M-2 10h4l-2 5Z" fill="#263348" />
+      <path d="M-2-60v58" fill="none" stroke="#fff4db" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-6-63v-4H6v4Z" fill="#c3cdd1" />
+    </g>
+    <g transform="translate(159 119) rotate(30) scale(1.03)">
+      <path d="M-6 0V-63H6V0L0 15Z" fill="#b7c86c" />
+      <path d="M-6 0h12L0 15Z" fill="#e3bf92" />
+      <path d="M-2 10h4l-2 5Z" fill="#263348" />
+      <path d="M-2-60v58" fill="none" stroke="#fff4db" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-6-63v-4H6v4Z" fill="#c3cdd1" />
+    </g>
+  </g>
+  <g id="detail">
+    <path d="M53 116q9-13 18-9-7 10-16 11Zm9 4q11-6 16-2l-11 4Z" fill="#d5b480" />
+  </g>
+</svg>

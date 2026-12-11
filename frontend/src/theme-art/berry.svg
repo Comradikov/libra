@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Лесная малина</title>
+  <g id="setting">
+    <path d="M45 132Q104 46 194 20M93 78q21 1 33 8M129 49q23-3 37 8" fill="none" stroke="#acc198" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(87 85) rotate(-51) scale(1.27)">
+      <path d="M0 0Q-16-18 0-42Q17-22 0 0Z" fill="#89aa79" />
+      <path d="M0-3Q-2-17 0-36" fill="none" stroke="#d4d790" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(150 39) rotate(63) scale(1.03)">
+      <path d="M0 0Q-16-18 0-42Q17-22 0 0Z" fill="#bbcc90" />
+      <path d="M0-3Q-2-17 0-36" fill="none" stroke="#768d6c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="subject">
+    <g transform="translate(127 91) rotate(-12) scale(1.45)">
+      <ellipse cx="-14" cy="-7" rx="8" ry="8" fill="#da5b86" />
+      <ellipse cx="-16" cy="-9" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-3" cy="-12" rx="9" ry="9" fill="#fb8ba7" />
+      <ellipse cx="-5" cy="-14" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="10" cy="-9" rx="8" ry="8" fill="#c34878" />
+      <ellipse cx="8" cy="-11" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="17" cy="0" rx="7" ry="7" fill="#e36890" />
+      <ellipse cx="15" cy="-2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-15" cy="4" rx="7" ry="7" fill="#e37695" />
+      <ellipse cx="-17" cy="2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-4" cy="0" rx="9" ry="9" fill="#f37a9b" />
+      <ellipse cx="-6" cy="-2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="7" cy="4" rx="9" ry="9" fill="#d85586" />
+      <ellipse cx="5" cy="2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-7" cy="12" rx="7" ry="7" fill="#e36590" />
+      <ellipse cx="-9" cy="10" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="5" cy="15" rx="7" ry="7" fill="#c34779" />
+      <ellipse cx="3" cy="13" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="0" cy="22" rx="5" ry="5" fill="#cf567d" />
+      <ellipse cx="-2" cy="20" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <path d="M-2-13l-14-3 8-4-1-7 8 7 9-7-2 8 11 2-11 5Z" fill="#aac38a" />
+    </g>
+    <g transform="translate(172 63) rotate(22) scale(0.84)">
+      <ellipse cx="-14" cy="-7" rx="8" ry="8" fill="#da5b86" />
+      <ellipse cx="-16" cy="-9" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-3" cy="-12" rx="9" ry="9" fill="#fb8ba7" />
+      <ellipse cx="-5" cy="-14" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="10" cy="-9" rx="8" ry="8" fill="#c34878" />
+      <ellipse cx="8" cy="-11" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="17" cy="0" rx="7" ry="7" fill="#e36890" />
+      <ellipse cx="15" cy="-2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-15" cy="4" rx="7" ry="7" fill="#e37695" />
+      <ellipse cx="-17" cy="2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-4" cy="0" rx="9" ry="9" fill="#f37a9b" />
+      <ellipse cx="-6" cy="-2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="7" cy="4" rx="9" ry="9" fill="#d85586" />
+      <ellipse cx="5" cy="2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-7" cy="12" rx="7" ry="7" fill="#e36590" />
+      <ellipse cx="-9" cy="10" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="5" cy="15" rx="7" ry="7" fill="#c34779" />
+      <ellipse cx="3" cy="13" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="0" cy="22" rx="5" ry="5" fill="#cf567d" />
+      <ellipse cx="-2" cy="20" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <path d="M-2-13l-14-3 8-4-1-7 8 7 9-7-2 8 11 2-11 5Z" fill="#aac38a" />
+    </g>
+  </g>
+  <g id="detail">
+    <g transform="translate(73 108) rotate(28) scale(0.64)">
+      <ellipse cx="-14" cy="-7" rx="8" ry="8" fill="#da5b86" />
+      <ellipse cx="-16" cy="-9" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-3" cy="-12" rx="9" ry="9" fill="#fb8ba7" />
+      <ellipse cx="-5" cy="-14" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="10" cy="-9" rx="8" ry="8" fill="#c34878" />
+      <ellipse cx="8" cy="-11" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="17" cy="0" rx="7" ry="7" fill="#e36890" />
+      <ellipse cx="15" cy="-2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-15" cy="4" rx="7" ry="7" fill="#e37695" />
+      <ellipse cx="-17" cy="2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-4" cy="0" rx="9" ry="9" fill="#f37a9b" />
+      <ellipse cx="-6" cy="-2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="7" cy="4" rx="9" ry="9" fill="#d85586" />
+      <ellipse cx="5" cy="2" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="-7" cy="12" rx="7" ry="7" fill="#e36590" />
+      <ellipse cx="-9" cy="10" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="5" cy="15" rx="7" ry="7" fill="#c34779" />
+      <ellipse cx="3" cy="13" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <ellipse cx="0" cy="22" rx="5" ry="5" fill="#cf567d" />
+      <ellipse cx="-2" cy="20" rx="1.9" ry="1.9" fill="#ffd1db" />
+      <path d="M-2-13l-14-3 8-4-1-7 8 7 9-7-2 8 11 2-11 5Z" fill="#aac38a" />
+    </g>
+  </g>
+</svg>

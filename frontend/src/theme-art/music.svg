@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Проигрыватель винила</title>
+  <g id="setting">
+    <g transform="translate(130 78) rotate(-4) scale(1)">
+      <path d="M-79-50H76q4 0 4 4v88q0 5-6 5H-74q-5 0-5-5Z" fill="#c995a4" />
+      <path d="M-73 40H72" fill="none" stroke="#e8bece" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="subject">
+    <g transform="translate(115 75) rotate(0) scale(1.04)">
+      <ellipse cx="0" cy="0" rx="46" ry="46" fill="#262b37" />
+      <path d="M-21 0a21 21 0 1 0 42 0a21 21 0 1 0 -42 0" fill="none" stroke="#515365" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0" fill="none" stroke="#515365" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-31 0a31 31 0 1 0 62 0a31 31 0 1 0 -62 0" fill="none" stroke="#515365" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-36 0a36 36 0 1 0 72 0a36 36 0 1 0 -72 0" fill="none" stroke="#515365" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-41 0a41 41 0 1 0 82 0a41 41 0 1 0 -82 0" fill="none" stroke="#515365" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-4-45l-7 28 6-1 12-27Zm28 81-9-20 5-2 13 17Z" fill="#717183" />
+      <ellipse cx="0" cy="0" rx="15" ry="15" fill="#ec946e" />
+      <ellipse cx="0" cy="0" rx="3.7" ry="3.7" fill="#383748" />
+    </g>
+  </g>
+  <g id="detail">
+    <ellipse cx="184" cy="39" rx="8" ry="8" fill="#4e4858" />
+    <path d="M184 39l7 46-23 17" fill="none" stroke="#e5c4af" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M165 99l8 3-7 9-9-3Z" fill="#494654" />
+    <ellipse cx="187" cy="112" rx="4" ry="4" fill="#ffb56c" />
+  </g>
+</svg>

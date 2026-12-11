@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Айсберг и льдины</title>
+  <g id="setting">
+    <path d="M0 102q66-8 112-3t128-6v51H0Z" fill="#5995aa" />
+    <path d="M22 117h34m124-11h37m-88 21h36" fill="none" stroke="#cceff4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="subject">
+    <path d="M44 99l28-28 13-2 23-40 15-9 18 30 13 2 21 29 17 14-83 10Z" fill="#b0dbe9" />
+    <path d="M70 88l15-19 23-40 15-9-9 36-10 5-9 24Z" fill="#fff4db" />
+    <path d="M113 93l10-73 18 30-6-3 11 34 9 15Z" fill="#e4f2fa" />
+    <path d="M141 50l13 2 22 30-11-3-7 13-12-11Z" fill="#92b5d4" />
+    <path d="M47 101l62 4 79-9-28 11-36 12-30-4Z" fill="#82baca" />
+  </g>
+  <g id="detail">
+    <path d="M37 123l24-5 14 3-13 5-22 1Zm130-7 18-6 16 1-8 6-19 3Z" fill="#cceff4" />
+    <g transform="translate(126 23) rotate(0) scale(0.4)">
+      <path d="M0-10 Q1-2 8 0 Q1 1 0 11 Q-1 2 -8 0 Q-1-1 0-10Z" fill="#fff4db" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Воздушный шар</title>
+  <g id="setting">
+    <g transform="translate(53 92) rotate(0) scale(1.05)">
+      <path d="M-20 3q1-7 10-7 5-15 17-9 6 4 6 10 11-2 14 6Z" fill="#bbbcff" />
+    </g>
+    <g transform="translate(195 44) rotate(0) scale(0.65)">
+      <path d="M-20 3q1-7 10-7 5-15 17-9 6 4 6 10 11-2 14 6Z" fill="#bbbcff" />
+    </g>
+    <path d="M1 141q40-22 78-9 40-28 80-13 43-15 81-7v32H0Z" fill="#686eaa" />
+  </g>
+  <g id="subject">
+    <g transform="translate(137 107) rotate(6) scale(1.02)">
+      <path d="M0 0C-34 1-43-25-41-47c2-24 20-39 42-40 25 1 41 18 42 40C44-26 29-8 11 0Z" fill="#bbbcff" />
+      <path d="M-4-86Q-37-45-7-1l8 1q-15-51 9-86Z" fill="#8382da" />
+      <path d="M15-83Q35-47 7 0l6-1q51-48 8-81Z" fill="#c0ee8a" />
+      <path d="M-11 0l6 15m17-15-6 15M-14-5q14 7 29 0" fill="none" stroke="#fff4db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-8 13H8L6 24H-5Z" fill="#d7a874" />
+      <path d="M-5 16H5m-9 4h8" fill="none" stroke="#91644e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="detail">
+    <g transform="translate(186 119) rotate(0) scale(0.88)">
+      <path d="M-20 3q1-7 10-7 5-15 17-9 6 4 6 10 11-2 14 6Z" fill="#bbbcff" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Цветущая сакура</title>
+  <g id="setting">
+    <path d="M37 143q42-45 85-62 49-28 83-66M106 90q-3-28-22-43m63 17q28 1 53-12" fill="none" stroke="#a27d7f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M72 117q3-11-4-21m109-58-4-12" fill="none" stroke="#ab8584" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="subject">
+    <g transform="translate(85 48) rotate(-12) scale(0.8)">
+      <g transform="rotate(0)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(72)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(144)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(216)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(288)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <ellipse cx="0" cy="0" rx="3" ry="3" fill="#e8b671" />
+    </g>
+    <g transform="translate(111 85) rotate(8) scale(1.03)">
+      <g transform="rotate(0)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(72)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(144)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(216)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(288)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <ellipse cx="0" cy="0" rx="3" ry="3" fill="#e8b671" />
+    </g>
+    <g transform="translate(157 55) rotate(11) scale(0.86)">
+      <g transform="rotate(0)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(72)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(144)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(216)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(288)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <ellipse cx="0" cy="0" rx="3" ry="3" fill="#e8b671" />
+    </g>
+    <g transform="translate(191 53) rotate(22) scale(0.68)">
+      <g transform="rotate(0)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(72)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(144)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(216)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(288)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <ellipse cx="0" cy="0" rx="3" ry="3" fill="#e8b671" />
+    </g>
+    <g transform="translate(188 28) rotate(-15) scale(0.65)">
+      <g transform="rotate(0)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(72)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(144)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(216)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(288)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <ellipse cx="0" cy="0" rx="3" ry="3" fill="#e8b671" />
+    </g>
+    <g transform="translate(72 108) rotate(12) scale(0.55)">
+      <g transform="rotate(0)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(72)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(144)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(216)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="rotate(288)">
+        <path d="M0 1C-10-5-12-16-7-20l4 2 3-4q13 8 0 23Z" fill="#ffd6df" />
+        <path d="M0-2l-3-10" fill="none" stroke="#e4a3b1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <ellipse cx="0" cy="0" rx="3" ry="3" fill="#e8b671" />
+    </g>
+  </g>
+  <g id="detail">
+    <g transform="translate(207 76) rotate(36) scale(1)">
+      <ellipse cx="0" cy="0" rx="4" ry="8" fill="#f4bdcb" />
+    </g>
+    <g transform="translate(136 111) rotate(52) scale(1)">
+      <ellipse cx="0" cy="0" rx="3" ry="6" fill="#ffdae5" />
+    </g>
+    <g transform="translate(53 73) rotate(-31) scale(1)">
+      <ellipse cx="0" cy="0" rx="3" ry="6" fill="#ffc8d3" />
+    </g>
+  </g>
+</svg>

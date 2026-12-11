@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <title>Мандарины с дольками</title>
+  <g id="setting">
+    <path d="M63 27q62 3 94 37" fill="none" stroke="#b09b63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(115 38) rotate(-72) scale(1.1)">
+      <path d="M0 0Q-16-18 0-42Q17-22 0 0Z" fill="#8cb46c" />
+      <path d="M0-3Q-2-17 0-36" fill="none" stroke="#c3d496" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(138 51) rotate(71) scale(1.05)">
+      <path d="M0 0Q-16-18 0-42Q17-22 0 0Z" fill="#a4bd72" />
+      <path d="M0-3Q-2-17 0-36" fill="none" stroke="#d9e5a1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="subject">
+    <g transform="translate(105 82) rotate(0) scale(1.38)">
+      <ellipse cx="0" cy="0" rx="31" ry="31" fill="#f19845" />
+      <path d="M-27 11q15 27 48 8-9 15-28 12-16-4-20-20Z" fill="#d5763d" />
+      <path d="M-21-12q4-8 13-11" fill="none" stroke="#ffd080" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="9" cy="14" rx="1.1" ry="1.1" fill="#d4783c" />
+      <ellipse cx="17" cy="10" rx="1.1" ry="1.1" fill="#d4783c" />
+      <ellipse cx="12" cy="19" rx="1.1" ry="1.1" fill="#d4783c" />
+      <ellipse cx="21" cy="5" rx="1.1" ry="1.1" fill="#d4783c" />
+      <ellipse cx="4" cy="19" rx="1.1" ry="1.1" fill="#d4783c" />
+    </g>
+    <g transform="translate(170 67) rotate(0) scale(0.8)">
+      <ellipse cx="0" cy="0" rx="31" ry="31" fill="#f19845" />
+      <path d="M-27 11q15 27 48 8-9 15-28 12-16-4-20-20Z" fill="#d5763d" />
+      <path d="M-21-12q4-8 13-11" fill="none" stroke="#ffd080" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="9" cy="14" rx="1.1" ry="1.1" fill="#d4783c" />
+      <ellipse cx="17" cy="10" rx="1.1" ry="1.1" fill="#d4783c" />
+      <ellipse cx="12" cy="19" rx="1.1" ry="1.1" fill="#d4783c" />
+      <ellipse cx="21" cy="5" rx="1.1" ry="1.1" fill="#d4783c" />
+      <ellipse cx="4" cy="19" rx="1.1" ry="1.1" fill="#d4783c" />
+    </g>
+  </g>
+  <g id="detail">
+    <g transform="translate(162 107) rotate(-12) scale(1.15)">
+      <ellipse cx="0" cy="0" rx="26" ry="26" fill="#e88642" />
+      <ellipse cx="0" cy="0" rx="23" ry="23" fill="#ffdc90" />
+      <ellipse cx="0" cy="0" rx="20" ry="20" fill="#ffb44c" />
+      <path d="M0 0L19.0 0.0" fill="none" stroke="#ffe6ae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0L13.4 13.4" fill="none" stroke="#ffe6ae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0L0.0 19.0" fill="none" stroke="#ffe6ae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0L-13.4 13.4" fill="none" stroke="#ffe6ae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0L-19.0 0.0" fill="none" stroke="#ffe6ae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0L-13.4 -13.4" fill="none" stroke="#ffe6ae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0L-0.0 -19.0" fill="none" stroke="#ffe6ae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0L13.4 -13.4" fill="none" stroke="#ffe6ae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0" cy="0" rx="3" ry="3" fill="#ffdf9a" />
+    </g>
+    <g transform="translate(165 107) rotate(96) scale(0.58)">
+      <path d="M0 0Q-16-18 0-42Q17-22 0 0Z" fill="#94ad60" />
+      <path d="M0-3Q-2-17 0-36" fill="none" stroke="#d0d787" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

@@ -53,14 +53,6 @@
   background: var(--cover-ink);
   color: #fff;
 }
-.teacher-cover::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 8px;
-  width: 3px;
-  border-inline: 1px solid
-    color-mix(in srgb, var(--cover-paper) 26%, transparent);
-}
 .cover-copy {
   position: relative;
   z-index: 1;
@@ -124,98 +116,21 @@
   width: 31%;
 }
 
-/* Five printed shapes make a different book jacket for each palette family. */
 .cover-art {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 42%;
+  width: 44%;
   overflow: hidden;
-  container-type: size;
   pointer-events: none;
 }
-.cover-art i {
-  --n: 0;
-  --print: var(--accent);
-  position: absolute;
+.cover-art > svg {
   display: block;
-  background: var(--print);
-}
-.cover-art i:nth-child(2) {
-  --n: 1;
-  --print: var(--cover-paper);
-}
-.cover-art i:nth-child(3) {
-  --n: 2;
-  --print: color-mix(in srgb, var(--cover-paper) 53%, var(--accent));
-}
-.cover-art i:nth-child(4) {
-  --n: 3;
-  --print: var(--cover-highlight);
-}
-.cover-art i:nth-child(5) {
-  --n: 4;
-  --print: var(--cover-paper);
-}
-.cover-art i::after {
-  content: "";
-  position: absolute;
-  border-color: color-mix(in srgb, var(--cover-ink) 36%, transparent);
-  border-style: solid;
-  border-width: 0;
-}
-
-/* A fan of endpapers, hinged at the lower corner. */
-[data-cover-motif="fan"] .cover-art i {
-  --angle: calc(-55deg + 23deg * var(--n));
-  width: 49cqh;
-  height: 104cqh;
-  left: 49%;
-  bottom: -16cqh;
-  border-radius: 3% 8% 2% 2%;
-  transform-origin: 0 100%;
-  transform: rotate(var(--angle));
-}
-[data-cover-motif="fan"] .cover-art i::after {
-  inset: 5% 10% 7% 7%;
-  border-width: 1px 0 0 1px;
-}
-
-/* Concentric ink bands on a bookplate. */
-[data-cover-motif="arches"] .cover-art i {
-  --scale: calc(1 - var(--n) * 0.145);
-  width: 199cqh;
-  height: 199cqh;
-  top: 110%;
-  left: 55%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%) scale(var(--scale));
-}
-[data-cover-motif="arches"] .cover-art i::after {
-  inset: 3.5%;
-  border-width: 1px;
-  border-radius: 50%;
-}
-
-/* Clothbound spines with a pair of foil rules. */
-[data-cover-motif="spines"] .cover-art i {
-  width: 22%;
-  height: calc(83% + var(--n) * 6%);
-  bottom: -12%;
-  left: calc(3% + var(--n) * 18%);
-  border-radius: 5% 9% 0 0;
-  transform-origin: 50% 100%;
-  transform: skewX(-12deg);
-}
-[data-cover-motif="spines"] .cover-art i::after {
-  top: 12%;
-  left: 14%;
-  width: 72%;
-  height: 4%;
-  border-block-width: 1px;
+  width: 100%;
+  height: 100%;
 }
 
 [data-teacher-theme] dialog:has(.theme-picker) {
-  width: min(520px, calc(100% - 24px));
+  width: min(680px, calc(100% - 24px));
   max-width: calc(100% - 24px);
 }
 .theme-picker {
@@ -232,8 +147,12 @@
 }
 .theme-options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-height: clamp(160px, calc(100svh - 450px), 370px);
+  overflow-y: auto;
+  scrollbar-color: var(--teacher-edge) transparent;
+  padding: 4px;
 }
 .theme-options label {
   position: relative;
@@ -248,21 +167,30 @@
   cursor: pointer;
 }
 .theme-chip {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 6px 8px;
+  display: grid;
+  grid-template-rows: 54px 1fr;
+  height: 100%;
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  font-size: 0.79rem;
+  border-radius: 7px;
+  background: white;
+  color: #222934;
+}
+.theme-name {
+  display: grid;
+  place-items: center;
+  padding: 5px 3px;
+  font-size: 0.77rem;
+  line-height: 1.25;
+  text-align: center;
 }
 .theme-options label:hover .theme-chip,
 .theme-options input:checked + .theme-chip {
   border-color: var(--swatch);
-  background: color-mix(in srgb, var(--swatch) 8%, white);
+  background: color-mix(in srgb, var(--swatch) 7%, white);
 }
 .theme-options input:checked + .theme-chip {
+  box-shadow: 0 0 0 1px var(--swatch);
   font-weight: 650;
 }
 .theme-options input:focus-visible + .theme-chip {
@@ -281,37 +209,29 @@
 }
 .theme-swatch {
   position: relative;
-  flex: none;
-  display: flex;
-  background: var(--swatch);
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  width: 23px;
-  height: 17px;
-  border-radius: 4px;
+  background: color-mix(in srgb, var(--swatch) 54%, #171126);
 }
-.theme-swatch::before,
-.theme-swatch::after {
-  content: "";
+.theme-swatch img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
   height: 100%;
-  width: 27%;
-  transform: skewX(-15deg);
-}
-.theme-swatch::before {
-  margin-left: auto;
-  background: var(--chip-paper, white);
-}
-.theme-swatch::after {
-  background: var(--chip-highlight, #ffd397);
+  object-fit: contain;
 }
 .theme-check {
   position: absolute;
-  left: 0;
-  top: 2px;
+  right: 4px;
+  top: 4px;
   border-radius: 50%;
-  background: var(--swatch);
-  width: 12px;
-  height: 12px;
-  color: white;
+  background: white;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  color: var(--swatch);
   stroke-width: 3;
 }
 @media (max-width: 540px) {
@@ -320,10 +240,10 @@
     padding: 21px 22px;
   }
   .teacher-cover .cover-copy {
-    width: 67%;
+    width: 61%;
   }
   .teacher-cover .cover-art {
-    width: 30%;
+    width: 40%;
   }
   .teacher-cover h1 {
     font-size: clamp(1.85rem, 7.6vw, 2.5rem);
@@ -362,47 +282,166 @@
     height: 30px;
   }
   .theme-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
   .profile-cover .cover-copy {
-    width: 76%;
+    width: 73%;
   }
   .profile-cover .cover-art {
-    width: 23%;
+    width: 30%;
   }
 }
 @media (max-width: 360px) {
   [data-teacher-theme] dialog:has(.theme-picker) {
     padding: 12px;
   }
-  .theme-chip {
-    padding-inline: 5px;
-    gap: 4px;
-  }
-  .theme-swatch {
-    width: 18px;
+  .theme-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .profile-cover {
     padding: 14px 16px;
   }
 }
 
+[data-teacher-theme="blue"] {
+  --subject-arrival: translateY(4px);
+  --detail-arrival: rotate(-12deg) scaleX(0.7);
+}
+[data-teacher-theme="purple"] {
+  --subject-arrival: rotate(-9deg);
+  --detail-arrival: translateY(7px) rotate(7deg);
+}
+[data-teacher-theme="indigo"] {
+  --subject-arrival: translate(-5px, 16px) rotate(-5deg);
+  --detail-arrival: translateX(14px);
+}
+[data-teacher-theme="ocean"] {
+  --subject-arrival: translate(-12px, 7px) scaleY(0.88);
+  --detail-arrival: translate(7px, -6px);
+}
+[data-teacher-theme="teal"] {
+  --subject-arrival: translate(-19px, 8px) rotate(4deg);
+  --detail-arrival: translateY(10px) scale(0.72);
+}
+[data-teacher-theme="emerald"] {
+  --subject-arrival: translateY(6px) rotate(-4deg);
+  --detail-arrival: scale(0.34);
+}
+[data-teacher-theme="olive"] {
+  --subject-arrival: rotate(-6deg);
+  --detail-arrival: translate(1px, -5px);
+}
+[data-teacher-theme="amber"] {
+  --subject-arrival: rotate(7deg) scale(0.93);
+  --detail-arrival: scale(0.68);
+}
+[data-teacher-theme="copper"] {
+  --subject-arrival: translateY(6px);
+  --detail-arrival: translateY(13px) scaleX(0.78);
+}
+[data-teacher-theme="coral"] {
+  --subject-arrival: scaleY(0.87) rotate(-3deg);
+  --detail-arrival: translateX(-18px);
+}
+[data-teacher-theme="wine"] {
+  --subject-arrival: rotate(5deg);
+  --detail-arrival: rotate(-12deg);
+}
+[data-teacher-theme="berry"] {
+  --subject-arrival: translateY(-5px) rotate(7deg);
+  --detail-arrival: translate(-6px, -5px);
+}
+[data-teacher-theme="lavender"] {
+  --subject-arrival: rotate(-7deg);
+  --detail-arrival: rotate(10deg);
+}
+[data-teacher-theme="cocoa"] {
+  --subject-arrival: translate(-5px, 6px) rotate(-7deg);
+  --detail-arrival: translateX(9px) rotate(9deg);
+}
+[data-teacher-theme="graphite"] {
+  --subject-arrival: translate(10px, -12px);
+  --detail-arrival: translateX(-5px);
+}
+[data-teacher-theme="stars"] {
+  --subject-arrival: scale(0.94);
+  --detail-arrival: scale(0.42) rotate(12deg);
+}
+[data-teacher-theme="cosmos"] {
+  --subject-arrival: rotate(-13deg);
+  --detail-arrival: translate(-8px, 5px);
+}
+[data-teacher-theme="sand"] {
+  --subject-arrival: translateX(-10px) scaleX(1.03);
+  --detail-arrival: translate(-5px, 6px);
+}
+[data-teacher-theme="river"] {
+  --subject-arrival: scaleX(0.96) translateY(-3px);
+  --detail-arrival: translate(14px, -7px) rotate(5deg);
+}
+[data-teacher-theme="hearts"] {
+  --subject-arrival: translateY(13px) scale(0.86);
+  --detail-arrival: translate(-4px, 9px) rotate(-12deg);
+}
+[data-teacher-theme="aurora"] {
+  --subject-arrival: translateY(-9px) skewX(-8deg);
+  --detail-arrival: translateY(3px);
+}
+[data-teacher-theme="glacier"] {
+  --subject-arrival: translateY(8px);
+  --detail-arrival: translate(9px, 3px);
+}
+[data-teacher-theme="citrus"] {
+  --subject-arrival: rotate(-8deg);
+  --detail-arrival: translateX(8px) rotate(15deg);
+}
+[data-teacher-theme="cherry"] {
+  --subject-arrival: scale(0.86);
+  --detail-arrival: translate(7px, -12px) rotate(-9deg);
+}
+[data-teacher-theme="forest"] {
+  --subject-arrival: translateY(7px) scaleY(0.93);
+  --detail-arrival: translateX(-5px);
+}
+[data-teacher-theme="storm"] {
+  --subject-arrival: translate(-15px, -3px);
+  --detail-arrival: scaleY(0.54);
+}
+[data-teacher-theme="butterfly"] {
+  --subject-arrival: translate(-13px, 7px) scaleX(0.65);
+  --detail-arrival: translate(8px, 8px) rotate(13deg);
+}
+[data-teacher-theme="music"] {
+  --subject-arrival: rotate(-26deg);
+  --detail-arrival: rotate(-7deg);
+}
+[data-teacher-theme="kite"] {
+  --subject-arrival: translate(-13px, 12px) rotate(-10deg);
+  --detail-arrival: translateX(-8px) scaleX(0.87);
+}
+[data-teacher-theme="honey"] {
+  --subject-arrival: scale(0.93) rotate(3deg);
+  --detail-arrival: translate(17px, -7px) rotate(-9deg);
+}
+[data-teacher-theme="avocado"] {
+  --subject-arrival: translateY(-7px) rotate(-8deg);
+  --detail-arrival: rotate(14deg) translateX(3px);
+}
+
 /* Motion is limited to arrivals and direct interactions. Reading surfaces stay still. */
 @media (prefers-reduced-motion: no-preference) {
-  .cover-art i {
-    animation-duration: 620ms;
-    animation-delay: calc(var(--n) * 42ms);
-    animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
-    animation-fill-mode: backwards;
+  .scene-subject,
+  .scene-detail {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: scene-arrive 690ms cubic-bezier(0.2, 0.72, 0.24, 1) backwards;
+    --arrival: var(--subject-arrival);
   }
-  [data-cover-motif="fan"] .cover-art i {
-    animation-name: open-fan;
-  }
-  [data-cover-motif="arches"] .cover-art i {
-    animation-name: lift-arch;
-  }
-  [data-cover-motif="spines"] .cover-art i {
-    animation-name: set-spine;
+  .scene-detail {
+    --arrival: var(--detail-arrival);
+    animation-delay: 95ms;
+    animation-duration: 560ms;
   }
   .cover-copy {
     animation: cover-type-in 270ms ease-out;
@@ -430,22 +469,14 @@
     }
   }
 }
-@keyframes open-fan {
+@keyframes scene-arrive {
   from {
-    transform: rotate(-68deg);
-    opacity: 0.2;
+    opacity: 0.12;
+    transform: var(--arrival);
   }
-}
-@keyframes lift-arch {
-  from {
-    transform: translate(-50%, -36%) scale(var(--scale));
-    opacity: 0.2;
-  }
-}
-@keyframes set-spine {
-  from {
-    transform: translateY(33%) skewX(-18deg);
-    opacity: 0.2;
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 @keyframes cover-type-in {

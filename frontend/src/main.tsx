@@ -201,7 +201,9 @@ function App() {
     </button>
   );
   return (
-    <AppState.Provider value={{ user, notify: setToast }}>
+    <AppState.Provider
+      value={{ user, teacherTheme: theme.selected, notify: setToast }}
+    >
       <header className="topbar">
         <div className="top-inner">
           <Link href="/" className="brand">
@@ -283,7 +285,7 @@ function App() {
       {profile && user && (
         <Modal title="Личный кабинет" onClose={() => setProfile(false)}>
           {appearance ? (
-            <TeacherCover className="profile-cover" artKey={theme.selected}>
+            <TeacherCover className="profile-cover">
               <strong>{user.name}</strong>
               <small>{user.email}</small>
             </TeacherCover>
