@@ -7,6 +7,7 @@ import {
   Download,
   FolderClosed,
   KeyRound,
+  Layers3,
   LibraryBig,
 } from "lucide-react";
 import {
@@ -24,10 +25,11 @@ import type { User } from "./model";
 import { LibraryPage } from "./Library";
 import { CoursePage, MaterialPage, SharedPage } from "./Course";
 import { Keys } from "./Keys";
-import { ThemePicker, useTeacherTheme } from "./TeacherTheme";
+import { TeacherCover, ThemePicker, useTeacherTheme } from "./TeacherTheme";
 import type { Appearance } from "./TeacherTheme";
 import { useInstallPrompt } from "./pwa";
 import "./style.css";
+import "./teacher.css";
 
 function Entrance({
   teacherFirst,
@@ -203,7 +205,13 @@ function App() {
       <header className="topbar">
         <div className="top-inner">
           <Link href="/" className="brand">
-            <img src="/favicon.svg" alt="" width={34} height={34} />
+            {appearance ? (
+              <span className="teacher-mark" aria-hidden="true">
+                <Layers3 />
+              </span>
+            ) : (
+              <img src="/favicon.svg" alt="" width={34} height={34} />
+            )}
             Egelinavi
           </Link>
           {user && !login && (
@@ -274,13 +282,20 @@ function App() {
       </main>
       {profile && user && (
         <Modal title="Личный кабинет" onClose={() => setProfile(false)}>
-          <div className="profile">
-            <span className="avatar">{user.name[0]}</span>
-            <div>
+          {appearance ? (
+            <TeacherCover className="profile-cover" artKey={theme.selected}>
               <strong>{user.name}</strong>
-              {user.role === "teacher" && <small>{user.email}</small>}
+              <small>{user.email}</small>
+            </TeacherCover>
+          ) : (
+            <div className="profile">
+              <span className="avatar">{user.name[0]}</span>
+              <div>
+                <strong>{user.name}</strong>
+                {user.role === "teacher" && <small>{user.email}</small>}
+              </div>
             </div>
-          </div>
+          )}
           {appearance && <ThemePicker appearance={appearance} choice={theme} />}
           <Link href="/my" className="btn full">
             <FolderClosed />

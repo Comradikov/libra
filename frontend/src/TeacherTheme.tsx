@@ -1,12 +1,44 @@
 import { useLayoutEffect, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Check } from "lucide-react";
 import { api, message } from "./core";
 
 export type Appearance = {
   selected: string;
-  palettes: Record<string, { name: string; accent: string }>;
+  palettes: Record<
+    string,
+    {
+      name: string;
+      accent: string;
+      paper: string;
+      highlight: string;
+      motif: "spines" | "fan" | "arches";
+    }
+  >;
 };
+
+export function TeacherCover({
+  children,
+  className = "",
+  artKey,
+}: {
+  children: ReactNode;
+  className?: string;
+  artKey?: string;
+}) {
+  return (
+    <header className={`teacher-cover ${className}`}>
+      <div className="cover-copy">{children}</div>
+      <div className="cover-art" key={artKey} aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+    </header>
+  );
+}
 
 export function useTeacherTheme(
   appearance: Appearance | undefined,
@@ -15,27 +47,30 @@ export function useTeacherTheme(
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState("");
   const selected = pending ?? appearance?.selected;
-  const accent =
-    selected && selected !== "blue"
-      ? appearance?.palettes[selected]?.accent
-      : undefined;
+  const palette = selected ? appearance?.palettes[selected] : undefined;
 
   useLayoutEffect(() => {
-    if (!accent) return;
+    if (!palette) return;
     const root = document.documentElement;
     const bar = document.querySelector<HTMLMetaElement>(
       'meta[name="theme-color"]',
     );
     const previous = bar?.content;
     root.dataset.teacherTheme = selected;
-    root.style.setProperty("--teacher-accent", accent);
-    if (bar) bar.content = accent;
+    root.dataset.coverMotif = palette.motif ?? "fan";
+    root.style.setProperty("--teacher-accent", palette.accent);
+    root.style.setProperty("--cover-paper", palette.paper ?? "#dbd4fa");
+    root.style.setProperty("--cover-highlight", palette.highlight ?? "#ffbc83");
+    if (bar) bar.content = palette.accent;
     return () => {
       delete root.dataset.teacherTheme;
+      delete root.dataset.coverMotif;
       root.style.removeProperty("--teacher-accent");
+      root.style.removeProperty("--cover-paper");
+      root.style.removeProperty("--cover-highlight");
       if (bar && previous !== undefined) bar.content = previous;
     };
-  }, [accent, selected]);
+  }, [palette, selected]);
 
   async function choose(id: string) {
     if (!appearance || pending || id === appearance.selected) return;
@@ -67,24 +102,35 @@ export function ThemePicker({
     <fieldset className="theme-picker" aria-busy={choice.busy}>
       <legend>Цветовая тема</legend>
       <div className="theme-options">
-        {Object.entries(appearance.palettes).map(([id, { name, accent }]) => (
-          <label key={id} style={{ "--swatch": accent } as CSSProperties}>
-            <input
-              type="radio"
-              name="teacher-theme"
-              value={id}
-              checked={choice.selected === id}
-              aria-disabled={choice.busy}
-              onChange={() => choice.choose(id)}
-            />
-            <span className="theme-chip">
-              <span className="theme-swatch" aria-hidden="true">
-                {choice.selected === id && <Check />}
+        {Object.entries(appearance.palettes).map(
+          ([id, { name, accent, paper, highlight }]) => (
+            <label
+              key={id}
+              style={
+                {
+                  "--swatch": accent,
+                  "--chip-paper": paper,
+                  "--chip-highlight": highlight,
+                } as CSSProperties
+              }
+            >
+              <input
+                type="radio"
+                name="teacher-theme"
+                value={id}
+                checked={choice.selected === id}
+                aria-disabled={choice.busy}
+                onChange={() => choice.choose(id)}
+              />
+              <span className="theme-chip">
+                <span className="theme-swatch" aria-hidden="true">
+                  {choice.selected === id && <Check className="theme-check" />}
+                </span>
+                {name}
               </span>
-              {name}
-            </span>
-          </label>
-        ))}
+            </label>
+          ),
+        )}
       </div>
       {choice.error && (
         <p className="error" role="alert">

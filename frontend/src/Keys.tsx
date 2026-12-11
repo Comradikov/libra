@@ -3,6 +3,8 @@ import { KeyRound, Ban } from "lucide-react";
 import { api, Empty, Form, State, useResource, val } from "./core";
 import { Confirm, Copy } from "./Manage";
 import type { LibraryKey } from "./model";
+import { plural } from "./model";
+import { TeacherCover } from "./TeacherTheme";
 
 const statusText = {
   ready: "Ожидает активации",
@@ -27,7 +29,19 @@ export function Keys() {
   const [removing, setRemoving] = useState<LibraryKey | null>(null);
   return (
     <section className="library-workspace key-workspace">
-      <h1>Ключи доступа</h1>
+      <TeacherCover>
+        <h1>Ключи доступа</h1>
+        {data && (
+          <p className="cover-meta">
+            {plural(
+              data.length,
+              "выданный ключ",
+              "выданных ключа",
+              "выданных ключей",
+            )}
+          </p>
+        )}
+      </TeacherCover>
       <div className="key-create">
         <Form
           button="Создать ключ"

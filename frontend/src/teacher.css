@@ -1,0 +1,462 @@
+/* The cover colours are present only during an authenticated teacher session. */
+:root[data-teacher-theme] {
+  --accent: var(--teacher-accent);
+  --accent-soft: var(--teacher-tint);
+  --teacher-strong: color-mix(in srgb, var(--accent) 82%, #141824);
+  --teacher-ring: color-mix(in srgb, var(--accent) 15%, transparent);
+  --line: color-mix(in srgb, var(--accent) 20%, #f1f1f2);
+  --ink: color-mix(in srgb, var(--accent) 20%, #151b26);
+  color: var(--ink);
+  --cover-ink: color-mix(in srgb, var(--accent) 54%, #171126);
+  --teacher-faint: color-mix(in srgb, var(--cover-paper) 15%, #fff);
+  --teacher-tint: color-mix(in srgb, var(--cover-paper) 39%, #fff);
+  --teacher-edge: color-mix(in srgb, var(--accent) 38%, var(--cover-paper));
+  background: color-mix(in srgb, var(--cover-paper) 14%, #faf9f7);
+}
+
+.teacher-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--cover-ink);
+  color: var(--cover-paper);
+}
+.teacher-mark svg {
+  width: 23px;
+  height: 23px;
+}
+[data-teacher-theme] .brand {
+  color: var(--cover-ink);
+}
+[data-teacher-theme] .top-inner nav a.active,
+[data-teacher-theme] .avatar {
+  background: var(--teacher-tint);
+  color: var(--cover-ink);
+}
+[data-teacher-theme] .file-table,
+[data-teacher-theme] .key-create,
+[data-teacher-theme] .manage-list {
+  box-shadow: 0 4px 15px -10px var(--teacher-edge);
+}
+
+.teacher-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 158px;
+  padding: clamp(22px, 3vw, 34px) clamp(24px, 4vw, 48px);
+  border-radius: 9px;
+  background: var(--cover-ink);
+  color: #fff;
+}
+.teacher-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 8px;
+  width: 3px;
+  border-inline: 1px solid
+    color-mix(in srgb, var(--cover-paper) 26%, transparent);
+}
+.cover-copy {
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.teacher-cover h1,
+.profile-cover strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.85rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+.cover-meta,
+.teacher-cover .detail-meta span,
+.profile-cover small {
+  color: color-mix(in srgb, var(--cover-paper) 70%, white);
+}
+.cover-meta {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.teacher-cover .btn.primary {
+  margin-top: 19px;
+  background: var(--cover-highlight);
+  border-color: transparent;
+  color: #201c24;
+}
+.teacher-cover .btn.primary:hover {
+  background: color-mix(in srgb, var(--cover-highlight) 80%, white);
+}
+.teacher-cover :focus-visible {
+  outline-color: white;
+}
+.course-header.teacher-cover .cover-copy {
+  width: 65%;
+}
+.course-header.teacher-cover .cover-art {
+  width: 31%;
+}
+.profile-cover {
+  min-height: 98px;
+  margin-bottom: 20px;
+  padding: 17px 23px;
+}
+.profile-cover strong {
+  display: block;
+  font-size: clamp(1.4rem, 4vw, 1.85rem);
+}
+.profile-cover small {
+  display: block;
+  margin-top: 5px;
+}
+.profile-cover .cover-copy {
+  width: 66%;
+}
+.profile-cover .cover-art {
+  width: 31%;
+}
+
+/* Five printed shapes make a different book jacket for each palette family. */
+.cover-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 42%;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+.cover-art i {
+  --n: 0;
+  --print: var(--accent);
+  position: absolute;
+  display: block;
+  background: var(--print);
+}
+.cover-art i:nth-child(2) {
+  --n: 1;
+  --print: var(--cover-paper);
+}
+.cover-art i:nth-child(3) {
+  --n: 2;
+  --print: color-mix(in srgb, var(--cover-paper) 53%, var(--accent));
+}
+.cover-art i:nth-child(4) {
+  --n: 3;
+  --print: var(--cover-highlight);
+}
+.cover-art i:nth-child(5) {
+  --n: 4;
+  --print: var(--cover-paper);
+}
+.cover-art i::after {
+  content: "";
+  position: absolute;
+  border-color: color-mix(in srgb, var(--cover-ink) 36%, transparent);
+  border-style: solid;
+  border-width: 0;
+}
+
+/* A fan of endpapers, hinged at the lower corner. */
+[data-cover-motif="fan"] .cover-art i {
+  --angle: calc(-55deg + 23deg * var(--n));
+  width: 49cqh;
+  height: 104cqh;
+  left: 49%;
+  bottom: -16cqh;
+  border-radius: 3% 8% 2% 2%;
+  transform-origin: 0 100%;
+  transform: rotate(var(--angle));
+}
+[data-cover-motif="fan"] .cover-art i::after {
+  inset: 5% 10% 7% 7%;
+  border-width: 1px 0 0 1px;
+}
+
+/* Concentric ink bands on a bookplate. */
+[data-cover-motif="arches"] .cover-art i {
+  --scale: calc(1 - var(--n) * 0.145);
+  width: 199cqh;
+  height: 199cqh;
+  top: 110%;
+  left: 55%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale));
+}
+[data-cover-motif="arches"] .cover-art i::after {
+  inset: 3.5%;
+  border-width: 1px;
+  border-radius: 50%;
+}
+
+/* Clothbound spines with a pair of foil rules. */
+[data-cover-motif="spines"] .cover-art i {
+  width: 22%;
+  height: calc(83% + var(--n) * 6%);
+  bottom: -12%;
+  left: calc(3% + var(--n) * 18%);
+  border-radius: 5% 9% 0 0;
+  transform-origin: 50% 100%;
+  transform: skewX(-12deg);
+}
+[data-cover-motif="spines"] .cover-art i::after {
+  top: 12%;
+  left: 14%;
+  width: 72%;
+  height: 4%;
+  border-block-width: 1px;
+}
+
+[data-teacher-theme] dialog:has(.theme-picker) {
+  width: min(520px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+}
+.theme-picker {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+.theme-picker legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  font-weight: 620;
+}
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.theme-options label {
+  position: relative;
+}
+.theme-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.theme-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.79rem;
+}
+.theme-options label:hover .theme-chip,
+.theme-options input:checked + .theme-chip {
+  border-color: var(--swatch);
+  background: color-mix(in srgb, var(--swatch) 8%, white);
+}
+.theme-options input:checked + .theme-chip {
+  font-weight: 650;
+}
+.theme-options input:focus-visible + .theme-chip {
+  outline: 2px solid var(--swatch);
+  outline-offset: 2px;
+}
+.theme-picker .error {
+  margin-top: 8px;
+}
+.theme-picker ~ .btn.full {
+  margin-bottom: 0;
+}
+.theme-picker ~ .install-btn,
+.theme-picker ~ .form {
+  margin-top: 8px;
+}
+.theme-swatch {
+  position: relative;
+  flex: none;
+  display: flex;
+  background: var(--swatch);
+  overflow: hidden;
+  width: 23px;
+  height: 17px;
+  border-radius: 4px;
+}
+.theme-swatch::before,
+.theme-swatch::after {
+  content: "";
+  height: 100%;
+  width: 27%;
+  transform: skewX(-15deg);
+}
+.theme-swatch::before {
+  margin-left: auto;
+  background: var(--chip-paper, white);
+}
+.theme-swatch::after {
+  background: var(--chip-highlight, #ffd397);
+}
+.theme-check {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  border-radius: 50%;
+  background: var(--swatch);
+  width: 12px;
+  height: 12px;
+  color: white;
+  stroke-width: 3;
+}
+@media (max-width: 540px) {
+  .teacher-cover {
+    min-height: 132px;
+    padding: 21px 22px;
+  }
+  .teacher-cover .cover-copy {
+    width: 67%;
+  }
+  .teacher-cover .cover-art {
+    width: 30%;
+  }
+  .teacher-cover h1 {
+    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+  }
+  .teacher-cover .btn.primary {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+  }
+  .profile-cover {
+    min-height: 88px;
+    padding: 16px 21px;
+  }
+  [data-teacher-theme] dialog:has(.theme-picker) {
+    padding: 18px;
+  }
+}
+@media (max-width: 455px) {
+  [data-teacher-theme] .top-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  [data-teacher-theme] .account {
+    min-width: 0;
+    max-width: 100%;
+  }
+  [data-teacher-theme] .user-btn {
+    max-width: 100%;
+  }
+  [data-teacher-theme] .top-inner nav {
+    gap: 0;
+  }
+  [data-teacher-theme] .top-inner nav a {
+    padding-inline: 6px;
+  }
+  .teacher-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .theme-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .profile-cover .cover-copy {
+    width: 76%;
+  }
+  .profile-cover .cover-art {
+    width: 23%;
+  }
+}
+@media (max-width: 360px) {
+  [data-teacher-theme] dialog:has(.theme-picker) {
+    padding: 12px;
+  }
+  .theme-chip {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  .theme-swatch {
+    width: 18px;
+  }
+  .profile-cover {
+    padding: 14px 16px;
+  }
+}
+
+/* Motion is limited to arrivals and direct interactions. Reading surfaces stay still. */
+@media (prefers-reduced-motion: no-preference) {
+  .cover-art i {
+    animation-duration: 620ms;
+    animation-delay: calc(var(--n) * 42ms);
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+    animation-fill-mode: backwards;
+  }
+  [data-cover-motif="fan"] .cover-art i {
+    animation-name: open-fan;
+  }
+  [data-cover-motif="arches"] .cover-art i {
+    animation-name: lift-arch;
+  }
+  [data-cover-motif="spines"] .cover-art i {
+    animation-name: set-spine;
+  }
+  .cover-copy {
+    animation: cover-type-in 270ms ease-out;
+  }
+  .theme-check {
+    animation: ink-check 190ms ease-out;
+  }
+  [data-teacher-theme] .course-row > svg:last-child,
+  [data-teacher-theme] .file-icon,
+  .theme-chip {
+    transition:
+      transform 180ms ease-out,
+      background-color 150ms,
+      border-color 150ms;
+  }
+  @media (hover: hover) {
+    [data-teacher-theme] .course-row:hover > svg:last-child {
+      transform: translateX(3px);
+    }
+    [data-teacher-theme] .file-row:hover .file-icon {
+      transform: rotate(-4deg);
+    }
+    .theme-options label:hover .theme-chip {
+      transform: translateY(-1px);
+    }
+  }
+}
+@keyframes open-fan {
+  from {
+    transform: rotate(-68deg);
+    opacity: 0.2;
+  }
+}
+@keyframes lift-arch {
+  from {
+    transform: translate(-50%, -36%) scale(var(--scale));
+    opacity: 0.2;
+  }
+}
+@keyframes set-spine {
+  from {
+    transform: translateY(33%) skewX(-18deg);
+    opacity: 0.2;
+  }
+}
+@keyframes cover-type-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes ink-check {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+}

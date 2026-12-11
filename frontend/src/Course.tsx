@@ -40,6 +40,7 @@ import {
 } from "./Manage";
 import type { Detail, Formats, Material, Share, Unit } from "./model";
 import { fileUrl, plural, size } from "./model";
+import { TeacherCover } from "./TeacherTheme";
 
 export function CoursePage({
   cid,
@@ -98,13 +99,14 @@ export function CoursePage({
   function close() {
     setEditor(null);
   }
+  const Heading = user?.role === "teacher" ? TeacherCover : "header";
   return (
     <div className="standalone detail-page">
       <Link href={d.owner || c.enrolled ? "/my" : "/courses"} className="back">
         <ArrowLeft />
         {d.owner || c.enrolled ? "Мои курсы" : "Курсы"}
       </Link>
-      <header className="course-header">
+      <Heading className="course-header">
         <div>
           <h1>{c.title}</h1>
           {c.description && <p>{c.description}</p>}
@@ -119,7 +121,7 @@ export function CoursePage({
             </span>
           </div>
         </div>
-      </header>
+      </Heading>
       <div className="course-tabs">
         <div className="tabgroup">
           <button

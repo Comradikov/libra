@@ -30,19 +30,6 @@
   --paper: #fff;
   --container: min(1320px, calc(100% - clamp(40px, 9vw, 160px)));
 }
-:root[data-teacher-theme] {
-  --accent: var(--teacher-accent);
-  --teacher-strong: color-mix(in srgb, var(--accent) 82%, #141824);
-  --teacher-tint: color-mix(in srgb, var(--accent) 12%, white);
-  --teacher-faint: color-mix(in srgb, var(--accent) 4%, white);
-  --teacher-edge: color-mix(in srgb, var(--accent) 42%, white);
-  --teacher-ring: color-mix(in srgb, var(--accent) 15%, transparent);
-  --accent-soft: var(--teacher-tint);
-  --line: color-mix(in srgb, var(--accent) 20%, #f1f1f2);
-  --ink: color-mix(in srgb, var(--accent) 20%, #151b26);
-  background: color-mix(in srgb, var(--accent) 6%, #fafafa);
-  color: var(--ink);
-}
 * {
   box-sizing: border-box;
 }
@@ -897,82 +884,6 @@ body:has(dialog[open]) {
   width: 45px;
   height: 45px;
   font-size: 1.3rem;
-}
-.theme-picker {
-  min-width: 0;
-  margin: 0 0 20px;
-  padding: 0;
-  border: 0;
-}
-.theme-picker legend {
-  padding: 0;
-  margin-bottom: 10px;
-  font-size: 0.92rem;
-  font-weight: 620;
-}
-.theme-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
-  gap: 6px;
-}
-.theme-options label {
-  position: relative;
-}
-.theme-options input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  margin: 0;
-  cursor: pointer;
-}
-.theme-chip {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  font-size: 0.79rem;
-}
-.theme-options label:hover .theme-chip,
-.theme-options input:checked + .theme-chip {
-  border-color: var(--swatch);
-  background: color-mix(in srgb, var(--swatch) 8%, white);
-}
-.theme-options input:checked + .theme-chip {
-  font-weight: 650;
-}
-.theme-options input:focus-visible + .theme-chip {
-  outline: 2px solid var(--swatch);
-  outline-offset: 2px;
-}
-.theme-swatch {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: var(--swatch);
-  color: white;
-}
-.theme-swatch svg {
-  width: 12px;
-  height: 12px;
-  stroke-width: 3;
-}
-.theme-picker .error {
-  margin-top: 8px;
-}
-.theme-picker ~ .btn.full {
-  margin-bottom: 0;
-}
-.theme-picker ~ .install-btn,
-.theme-picker ~ .form {
-  margin-top: 8px;
 }
 .code-input {
   text-transform: uppercase;

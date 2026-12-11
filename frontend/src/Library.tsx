@@ -11,6 +11,7 @@ import { Empty, FileRow, Link, State, useApp, useResource } from "./core";
 import { CourseEditor, MaterialEditor } from "./Manage";
 import type { Library } from "./model";
 import { plural } from "./model";
+import { TeacherCover } from "./TeacherTheme";
 
 export function LibraryPage({ page }: { page: "files" | "courses" | "my" }) {
   const { user } = useApp();
@@ -33,18 +34,27 @@ export function LibraryPage({ page }: { page: "files" | "courses" | "my" }) {
   );
   const hasItems = files ? !!data?.materials.length : !!data?.courses.length;
   const title = files ? "Материалы" : mine ? "Мои курсы" : "Курсы";
+  const teacher = user?.role === "teacher";
+  const Heading = teacher ? TeacherCover : "div";
 
   return (
     <section className="library-workspace">
-      <div className="section-heading">
+      <Heading className="section-heading">
         <h1>{title}</h1>
-        {user?.role === "teacher" ? (
+        {teacher && data && (
+          <p className="cover-meta">
+            {files
+              ? plural(data.materials.length, "файл", "файла", "файлов")
+              : plural(data.courses.length, "курс", "курса", "курсов")}
+          </p>
+        )}
+        {teacher ? (
           <button className="btn primary" onClick={() => setEditing(true)}>
             {files ? <Upload /> : <Plus />}
             {files ? "Загрузить файл" : "Создать курс"}
           </button>
         ) : null}
-      </div>
+      </Heading>
       {hasItems && (
         <div className="search-field">
           <Search />
