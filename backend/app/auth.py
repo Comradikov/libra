@@ -6,6 +6,7 @@ from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 from .db import database
 from .teacher_config import TEACHER_LOGIN_PATH, derive, stamp
+from .themes import PALETTES
 
 router = APIRouter()
 COOKIE = "egelinavi_session"
@@ -111,8 +112,32 @@ def open_teacher(entry: str):
 
 
 @router.get("/api/auth/me")
-def me(user=Depends(current)):
+def me(user=Depends(current), db=Depends(database, scope="function")):
+    if user and user["role"] == "teacher":
+        row = db.execute(
+            "SELECT theme FROM teacher_identity WHERE user_id=%s", (user["id"],)
+        ).fetchone()
+        return {
+            "user": user,
+            "appearance": {"selected": row["theme"], "palettes": PALETTES},
+        }
     return {"user": user}
+
+
+class ThemeChoice(BaseModel):
+    theme: str = Field(min_length=1, max_length=32)
+
+
+@router.put("/api/teacher/theme")
+def set_theme(
+    data: ThemeChoice, user=Depends(teacher), db=Depends(database, scope="function")
+):
+    if data.theme not in PALETTES:
+        raise HTTPException(422, "Выберите одну из доступных тем")
+    db.execute(
+        "UPDATE teacher_identity SET theme=%s WHERE user_id=%s", (data.theme, user["id"])
+    )
+    return {"theme": data.theme}
 
 
 class Login(BaseModel):

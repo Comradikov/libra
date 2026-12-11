@@ -22,13 +22,26 @@
   color: #192338;
   background: #f7f8fa;
   font-synthesis: none;
-  --blue: #345bdc;
-  --blue-light: #edf1fe;
+  --accent: #345bdc;
+  --accent-soft: #edf1fe;
   --ink: #172238;
   --muted: #646f80;
   --line: #dce1e9;
   --paper: #fff;
   --container: min(1320px, calc(100% - clamp(40px, 9vw, 160px)));
+}
+:root[data-teacher-theme] {
+  --accent: var(--teacher-accent);
+  --teacher-strong: color-mix(in srgb, var(--accent) 82%, #141824);
+  --teacher-tint: color-mix(in srgb, var(--accent) 12%, white);
+  --teacher-faint: color-mix(in srgb, var(--accent) 4%, white);
+  --teacher-edge: color-mix(in srgb, var(--accent) 42%, white);
+  --teacher-ring: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-soft: var(--teacher-tint);
+  --line: color-mix(in srgb, var(--accent) 20%, #f1f1f2);
+  --ink: color-mix(in srgb, var(--accent) 20%, #151b26);
+  background: color-mix(in srgb, var(--accent) 6%, #fafafa);
+  color: var(--ink);
 }
 * {
   box-sizing: border-box;
@@ -77,7 +90,7 @@ select {
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #3b65ef;
+  outline: 2px solid var(--teacher-accent, #3b65ef);
 }
 svg {
   width: 18px;
@@ -129,7 +142,7 @@ select {
 }
 .topbar {
   height: 72px;
-  background: #fff;
+  background: var(--teacher-faint, #fff);
   border-bottom: 1px solid var(--line);
 }
 .top-inner,
@@ -183,8 +196,8 @@ select {
   background: #f1f3f7;
 }
 .top-inner nav a.active {
-  color: #3154c8;
-  background: #edf1fe;
+  color: var(--teacher-strong, #3154c8);
+  background: var(--accent-soft);
 }
 .account {
   margin-left: auto;
@@ -198,8 +211,8 @@ select {
   background: white;
 }
 .login-btn:hover {
-  border-color: #9daeeb;
-  background: var(--blue-light);
+  border-color: var(--teacher-edge, #9daeeb);
+  background: var(--accent-soft);
 }
 .user-btn {
   max-width: 230px;
@@ -217,8 +230,8 @@ select {
   width: 29px;
   height: 29px;
   flex: none;
-  background: #e5ebfd;
-  color: #3456be;
+  background: var(--teacher-tint, #e5ebfd);
+  color: var(--teacher-strong, #3456be);
   font-weight: 650;
 }
 .shell {
@@ -283,7 +296,7 @@ select {
 }
 .auth-switch button[aria-pressed="true"] {
   background: white;
-  color: var(--blue);
+  color: var(--accent);
   box-shadow: 0 1px 3px #182b531a;
 }
 .search-field {
@@ -302,8 +315,8 @@ select {
   color: #78859a;
 }
 .search-field:focus-within {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 2px #345bdc15;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--teacher-ring, #345bdc15);
 }
 .search-field input {
   border: 0;
@@ -344,7 +357,7 @@ input::placeholder {
 .text-link,
 .back,
 .share-url {
-  color: #3658c8;
+  color: var(--teacher-strong, #3658c8);
   font-weight: 540;
   font-size: 0.85rem;
   gap: 5px;
@@ -373,7 +386,7 @@ input::placeholder {
   border-top: 1px solid #e6eaf0;
 }
 .file-row:hover {
-  background: #fbfcff;
+  background: var(--teacher-faint, #fbfcff);
 }
 .file-link {
   display: flex;
@@ -383,7 +396,7 @@ input::placeholder {
   min-width: 0;
 }
 .file-link:hover strong {
-  color: var(--blue);
+  color: var(--accent);
 }
 .file-text,
 .grow,
@@ -414,8 +427,8 @@ small {
   place-items: center;
   width: 36px;
   height: 40px;
-  background: #ecf1ff;
-  color: #4763ae;
+  background: var(--teacher-tint, #ecf1ff);
+  color: var(--teacher-strong, #4763ae);
   flex-shrink: 0;
   border-radius: 6px;
 }
@@ -448,8 +461,8 @@ small {
 }
 .icon:hover,
 .unit-tools button:hover {
-  background: #e9eef6;
-  color: #3358c8;
+  background: var(--teacher-tint, #e9eef6);
+  color: var(--teacher-strong, #3358c8);
 }
 .btn {
   display: inline-flex;
@@ -469,12 +482,12 @@ small {
   background: #f6f8fc;
 }
 .btn.primary {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--accent);
+  border-color: var(--accent);
   color: white;
 }
 .btn.primary:hover {
-  background: #284cc1;
+  background: var(--teacher-strong, #284cc1);
 }
 .btn.danger {
   background: #b7433c;
@@ -570,8 +583,8 @@ small {
   font-size: 0.9rem;
 }
 .tabgroup .on {
-  color: var(--blue);
-  border-color: var(--blue);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .course-content {
   display: grid;
@@ -605,11 +618,11 @@ small {
   background: #eef1f6;
 }
 .unit.on {
-  background: #e8edfc;
-  color: #3154c8;
+  background: var(--teacher-tint, #e8edfc);
+  color: var(--teacher-strong, #3154c8);
 }
 .unit.add {
-  color: var(--blue);
+  color: var(--accent);
   margin-top: 10px;
 }
 .unit svg {
@@ -770,8 +783,8 @@ body:has(dialog[open]) {
 .form input:focus,
 .form select:focus,
 .form textarea:focus {
-  border-color: #6480e9;
-  box-shadow: 0 0 0 3px #345bdc16;
+  border-color: var(--teacher-accent, #6480e9);
+  box-shadow: 0 0 0 3px var(--teacher-ring, #345bdc16);
 }
 .form p {
   font-size: 0.93rem;
@@ -790,7 +803,7 @@ body:has(dialog[open]) {
 }
 .checkline input,
 .role-options input {
-  accent-color: var(--blue);
+  accent-color: var(--accent);
 }
 .form .checkline {
   gap: 8px;
@@ -817,12 +830,12 @@ body:has(dialog[open]) {
   opacity: 0;
 }
 .role-options label:focus-within {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
 }
 .role-options .on {
-  color: #3153bd;
-  background: var(--blue-light);
-  border-color: #adbbeb;
+  color: var(--teacher-strong, #3153bd);
+  background: var(--accent-soft);
+  border-color: var(--teacher-edge, #adbbeb);
 }
 .auth-switch {
   display: flex;
@@ -843,17 +856,17 @@ body:has(dialog[open]) {
   font-size: 0.85rem;
 }
 .form .file-pick {
-  border: 1px dashed #a4b4da;
+  border: 1px dashed var(--teacher-edge, #a4b4da);
   border-radius: 8px;
   padding: 20px;
   text-align: center;
   align-items: center;
-  background: #f6f8fd;
+  background: var(--teacher-faint, #f6f8fd);
   position: relative;
   cursor: pointer;
 }
 .file-pick:focus-within {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
 }
 .file-pick input {
   position: absolute;
@@ -884,6 +897,82 @@ body:has(dialog[open]) {
   width: 45px;
   height: 45px;
   font-size: 1.3rem;
+}
+.theme-picker {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+.theme-picker legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  font-weight: 620;
+}
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 6px;
+}
+.theme-options label {
+  position: relative;
+}
+.theme-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.theme-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.79rem;
+}
+.theme-options label:hover .theme-chip,
+.theme-options input:checked + .theme-chip {
+  border-color: var(--swatch);
+  background: color-mix(in srgb, var(--swatch) 8%, white);
+}
+.theme-options input:checked + .theme-chip {
+  font-weight: 650;
+}
+.theme-options input:focus-visible + .theme-chip {
+  outline: 2px solid var(--swatch);
+  outline-offset: 2px;
+}
+.theme-swatch {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--swatch);
+  color: white;
+}
+.theme-swatch svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+.theme-picker .error {
+  margin-top: 8px;
+}
+.theme-picker ~ .btn.full {
+  margin-bottom: 0;
+}
+.theme-picker ~ .install-btn,
+.theme-picker ~ .form {
+  margin-top: 8px;
 }
 .code-input {
   text-transform: uppercase;
@@ -1117,7 +1206,7 @@ body:has(dialog[open]) {
 .library-workspace > .state > svg {
   width: 34px;
   height: 34px;
-  color: #526ec7;
+  color: var(--teacher-strong, #526ec7);
 }
 .course-row {
   display: flex;
@@ -1129,7 +1218,7 @@ body:has(dialog[open]) {
   border-top: 1px solid var(--line);
 }
 .course-row:hover {
-  background: var(--blue-light);
+  background: var(--accent-soft);
 }
 .course-row > .file-text {
   flex: 1;
@@ -1178,8 +1267,8 @@ body:has(dialog[open]) {
 .entrance-symbol {
   display: grid;
   place-items: center;
-  background: var(--blue-light);
-  color: var(--blue);
+  background: var(--accent-soft);
+  color: var(--accent);
   width: 44px;
   height: 44px;
   border-radius: 8px;
@@ -1222,7 +1311,7 @@ body:has(dialog[open]) {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  background: var(--blue-light);
+  background: var(--accent-soft);
   padding: 14px;
   border-radius: 6px;
 }

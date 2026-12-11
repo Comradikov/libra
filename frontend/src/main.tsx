@@ -24,6 +24,8 @@ import type { User } from "./model";
 import { LibraryPage } from "./Library";
 import { CoursePage, MaterialPage, SharedPage } from "./Course";
 import { Keys } from "./Keys";
+import { ThemePicker, useTeacherTheme } from "./TeacherTheme";
+import type { Appearance } from "./TeacherTheme";
 import { useInstallPrompt } from "./pwa";
 import "./style.css";
 
@@ -127,9 +129,19 @@ function App() {
   const [path, setPath] = useState(location.pathname + location.search);
   const [profile, setProfile] = useState(false),
     [toast, setToast] = useState("");
-  const me = useResource<{ user: User | null }>("/auth/me");
+  const me = useResource<{ user: User | null; appearance?: Appearance }>(
+    "/auth/me",
+  );
   const install = useInstallPrompt();
   const user = me.data?.user ?? null;
+  const appearance = user?.role === "teacher" ? me.data?.appearance : undefined;
+  const theme = useTeacherTheme(appearance, (selected) => {
+    me.update((data) =>
+      data.appearance
+        ? { ...data, appearance: { ...data.appearance, selected } }
+        : data,
+    );
+  });
   useEffect(() => {
     const move = () => {
       setPath(location.pathname + location.search);
@@ -269,6 +281,7 @@ function App() {
               {user.role === "teacher" && <small>{user.email}</small>}
             </div>
           </div>
+          {appearance && <ThemePicker appearance={appearance} choice={theme} />}
           <Link href="/my" className="btn full">
             <FolderClosed />
             Мои курсы

@@ -86,6 +86,12 @@ export function useResource<T>(path: string | null, revision = 0) {
     data: result.key === key ? result.data : undefined,
     error: result.key === key ? result.error : undefined,
     reload: () => setTick((n) => n + 1),
+    update: (change: (data: T) => T) =>
+      set((current) =>
+        current.key === key && current.data !== undefined
+          ? { ...current, data: change(current.data) }
+          : current,
+      ),
   };
 }
 export function go(href: string) {
